@@ -1,0 +1,11 @@
+collections:
+  works:
+    output: true
+    permalink: /work/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: works
+    values:
+      layout: work-detail
