@@ -1,3 +1,4 @@
+
 ---
 permalink: /work/
 ---
@@ -7,6 +8,10 @@ permalink: /work/
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WORK — 지민</title>
+
+  <!-- 공통 상단 메뉴 디자인 -->
+  <link rel="stylesheet"
+        href="{{ '/assets/header.css' | relative_url }}">
 
   <style>
     /* 기본 디자인 */
@@ -29,89 +34,68 @@ permalink: /work/
       color: inherit;
     }
 
-    /* 상단 이름과 그림 메뉴 */
-    .site-header {
-      max-width: 1300px;
-      margin: auto;
-      padding: 35px 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .site-name {
-      color: #795f6d;
-      font-family: Georgia, serif;
-      font-size: 42px;
-      letter-spacing: 5px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .header-menu {
-      display: flex;
-      align-items: center;
-      gap: clamp(20px, 5vw, 70px);
-    }
-
-    .header-menu a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 65px;
-      height: 65px;
-      color: #947d88;
-      border-radius: 12px;
-      transition: transform 0.2s, color 0.2s;
-    }
-
-    .header-menu a:hover {
-      transform: translateY(-4px);
-      color: #674955;
-    }
-
-    .header-menu a[aria-current="page"] {
-      color: #674955;
-    }
-
-    .header-menu svg {
-      width: 100%;
-      height: 100%;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    a:focus-visible {
-      outline: 2px solid #947d88;
-      outline-offset: 5px;
-    }
-
-    /* 페이지 제목 */
+    /* 전체 페이지 */
     main {
       max-width: 1300px;
       margin: auto;
-      padding: 25px 30px 70px;
+      padding: 55px 30px 90px;
     }
 
+    /* 페이지 제목 */
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(26px, 4vw, 36px);
+      margin: 0 0 30px;
+      color: #795f6d;
+      font-size: 36px;
       font-weight: normal;
-      letter-spacing: 2px;
+      letter-spacing: 1px;
+      text-align: center;
     }
 
+    /* 소개 문구 */
     .intro {
-      margin-bottom: 40px;
-      font-size: 14px;
-      line-height: 1.8;
+      max-width: 700px;
+      margin: 0 auto 35px;
       color: #8a7882;
+      font-size: 15px;
+      line-height: 1.9;
+      text-align: center;
     }
 
-    /* 높이가 서로 다른 4열 갤러리 */
+    /* 작품 유형 선택 버튼 */
+    .category-filter {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin: 0 0 50px;
+      padding: 0;
+      border: none;
+    }
+
+    .category-filter label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      color: #8a7882;
+      cursor: pointer;
+    }
+
+    /* 동그란 선택 버튼 */
+    .category-filter input {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      accent-color: #947d88;
+      cursor: pointer;
+    }
+
+    .category-filter label:has(input:checked) {
+      color: #65535e;
+    }
+
+    /* 작품 갤러리 */
     .gallery {
       column-count: 4;
       column-gap: 24px;
@@ -122,7 +106,6 @@ permalink: /work/
       width: 100%;
       margin-bottom: 24px;
       break-inside: avoid;
-      cursor: pointer;
     }
 
     .gallery img {
@@ -133,10 +116,28 @@ permalink: /work/
     }
 
     .gallery a:hover img {
-      opacity: 0.85;
+      opacity: 0.8;
     }
 
-    /* 중간 화면 */
+    /* Illustration만 보기 */
+    main:has(#filter-illustration:checked)
+    .gallery a:not([data-category="illustration"]) {
+      display: none;
+    }
+
+    /* Book만 보기 */
+    main:has(#filter-book:checked)
+    .gallery a:not([data-category="book"]) {
+      display: none;
+    }
+
+    /* Animation만 보기 */
+    main:has(#filter-animation:checked)
+    .gallery a:not([data-category="animation"]) {
+      display: none;
+    }
+
+    /* 중간 크기 화면 */
     @media (max-width: 1000px) {
       .gallery {
         column-count: 3;
@@ -145,27 +146,33 @@ permalink: /work/
 
     /* 휴대폰 화면 */
     @media (max-width: 600px) {
-      .site-header {
-        padding: 22px 16px;
-        gap: 12px;
-      }
-
-      .site-name {
-        font-size: 27px;
-        letter-spacing: 2px;
-      }
-
-      .header-menu {
-        gap: 8px;
-      }
-
-      .header-menu a {
-        width: 44px;
-        height: 44px;
-      }
-
       main {
-        padding: 25px 16px 50px;
+        padding: 35px 16px 60px;
+      }
+
+      h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+      }
+
+      .intro {
+        font-size: 14px;
+        margin-bottom: 25px;
+      }
+
+      .category-filter {
+        gap: 14px;
+        margin-bottom: 30px;
+      }
+
+      .category-filter label {
+        font-size: 12px;
+        gap: 5px;
+      }
+
+      .category-filter input {
+        width: 14px;
+        height: 14px;
       }
 
       .gallery {
@@ -179,7 +186,6 @@ permalink: /work/
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .header-menu a,
       .gallery img {
         transition: none;
       }
@@ -189,94 +195,72 @@ permalink: /work/
 
 <body>
 
-  
-<header class="site-header">
-
-  <a class="site-name"
-     href="{{ '/index.html' | relative_url }}">지민</a>
-
-  <nav class="header-menu" aria-label="주요 메뉴">
-
-    <!-- 액자 -->
-    <a href="{{ '/work/' | relative_url }}"
-       aria-label="작품 모음"
-       aria-current="page">
-      <svg viewBox="0 0 80 80" aria-hidden="true">
-        <path d="M32 10 L65 12 L63 51 L31 49 Z"/>
-        <path d="M12 43 L42 38 L47 68 L17 72 Z"/>
-      </svg>
-    </a>
-
-    <!-- 책 -->
-    <a href="{{ '/books.html' | relative_url }}"
-       aria-label="그림책">
-      <svg viewBox="0 0 80 80" aria-hidden="true">
-        <path d="M20 14 Q39 18 60 10 L61 64 Q40 59 20 65 Z"/>
-        <path d="M25 17 L25 60"/>
-        <path d="M20 65 Q41 64 61 68"/>
-      </svg>
-    </a>
-
-    <!-- 얼굴 -->
-    <a href="{{ '/about.html' | relative_url }}"
-       aria-label="작가 소개">
-      <svg viewBox="0 0 80 80" aria-hidden="true">
-        <path d="M16 46 C8 8 68 5 65 46"/>
-        <path d="M21 37 C21 16 59 16 59 38 L58 49 C55 70 25 70 22 49 Z"/>
-        <path d="M22 37 Q32 34 34 23"/>
-        <path d="M34 24 Q36 36 43 36"/>
-        <path d="M43 24 Q47 36 58 38"/>
-        <path d="M20 43 C9 36 10 57 23 53"/>
-        <path d="M60 43 C71 36 70 57 58 53"/>
-        <circle cx="31" cy="44" r="1.5"/>
-        <circle cx="49" cy="44" r="1.5"/>
-        <path d="M36 53 Q40 57 44 53"/>
-      </svg>
-    </a>
-
-    <!-- 새 -->
-    <a href="{{ '/contact.html' | relative_url }}"
-       aria-label="연락처와 SNS">
-      <svg viewBox="0 0 80 80" aria-hidden="true">
-        <path d="M18 42 C11 23 29 18 39 30 Q53 23 64 26 L74 13 L67 37 C61 64 31 68 18 42 Z"/>
-        <path d="M17 36 L7 44 L20 42"/>
-        <path d="M39 39 Q47 50 58 38"/>
-        <circle cx="24" cy="33" r="1"/>
-        <path d="M40 61 L37 68 M47 60 L45 67"/>
-      </svg>
-    </a>
-
-  </nav>
-
-</header>
-
+  <!-- 공통 상단 메뉴 불러오기 -->
+  {% include site-header.html %}
 
   <main>
-    <h1>WORK</h1>
-    <p class="intro">그림을 누르면 작품 이야기를 읽을 수 있어요.</p>
 
-    <!-- 작품이 자동으로 들어가는 공간 -->
-    
-<div class="gallery">
+    <h1>Selected Work</h1>
 
-  {% assign sorted_works = site.works | sort: "order" %}
+    <p class="intro">
+      일상의 작은 이야기와 따뜻한 마음을 그림에 담습니다.
+    </p>
 
-  {% for work in sorted_works %}
+    <!-- 작품 유형 선택 -->
+    <fieldset class="category-filter" aria-label="작품 유형">
 
-    <a href="{{ work.url | relative_url }}">
-      <img src="{{ work.images.first | relative_url }}"
-           alt="{{ work.title | escape }}"
-           loading="lazy">
-    </a>
+      <label>
+        <input type="radio"
+               name="category"
+               id="filter-all"
+               checked>
+        All
+      </label>
 
-  {% endfor %}
+      <label>
+        <input type="radio"
+               name="category"
+               id="filter-illustration">
+        Illustration
+      </label>
 
-</div>
+      <label>
+        <input type="radio"
+               name="category"
+               id="filter-book">
+        Book
+      </label>
+
+      <label>
+        <input type="radio"
+               name="category"
+               id="filter-animation">
+        Animation
+      </label>
+
+    </fieldset>
+
+    <!-- 작품 자동 불러오기 -->
+    <div class="gallery">
+
+      {% assign sorted_works = site.works | sort: "order" %}
+
+      {% for work in sorted_works %}
+
+        <a href="{{ work.url | relative_url }}"
+           data-category="{{ work.category | default: 'Illustration' | downcase | escape }}">
+
+          <img src="{{ work.images.first | relative_url }}"
+               alt="{{ work.title | escape }}"
+               loading="lazy">
+
+        </a>
+
+      {% endfor %}
+
+    </div>
 
   </main>
-
-  <!-- 작품 정보 불러오기 -->
-  
 
 </body>
 </html>
