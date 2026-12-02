@@ -23,10 +23,6 @@
       font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     }
 
-    body.popup-open {
-      overflow: hidden;
-    }
-
     a {
       color: inherit;
     }
@@ -87,8 +83,7 @@
       stroke-linejoin: round;
     }
 
-    a:focus-visible,
-    button:focus-visible {
+    a:focus-visible {
       outline: 2px solid #947d88;
       outline-offset: 5px;
     }
@@ -125,7 +120,7 @@
       width: 100%;
       margin-bottom: 24px;
       break-inside: avoid;
-      cursor: zoom-in;
+      cursor: pointer;
     }
 
     .gallery img {
@@ -139,185 +134,66 @@
       opacity: 0.85;
     }
 
+    /* 중간 화면 */
+    @media (max-width: 1000px) {
+      .gallery {
+        column-count: 3;
+      }
+    }
 
-    /* ========================================
-       작품 팝업 디자인
-       ======================================== */
+    /* 휴대폰 화면 */
+    @media (max-width: 600px) {
+      .site-header {
+        padding: 22px 16px;
+        gap: 12px;
+      }
 
-    /* 작품 팝업 */
-.art-popup {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  width: 90vw;
-  max-width: 1200px;
-  height: 90vh;
-  height: 90dvh;
-  padding: 32px;
-  border: none;
-  border-radius: 12px;
-  background: #fffdfa;
-  color: #65535e;
-  overflow: hidden;
-}
+      .site-name {
+        font-size: 27px;
+        letter-spacing: 2px;
+      }
 
-/* 팝업 내부 배치 */
-.art-popup[open] {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
-  grid-template-rows: minmax(0, 1fr);
-  gap: 40px;
-}
+      .header-menu {
+        gap: 8px;
+      }
 
-/* 뒤쪽 어두운 배경 */
-.art-popup::backdrop {
-  background: rgba(35, 28, 32, 0.7);
-}
+      .header-menu a {
+        width: 44px;
+        height: 44px;
+      }
 
-/* 닫기 버튼 — X만 표시 */
-.popup-close {
-  position: absolute;
-  top: 6px;
-  right: 8px;
-  z-index: 10;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: #65535e;
-  font-size: 32px;
-  font-weight: 300;
-  line-height: 1;
-  cursor: pointer;
-}
+      main {
+        padding: 25px 16px 50px;
+      }
 
-/* 작품 이미지 */
-.popup-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  object-fit: contain;
-  object-position: center;
-}
+      .gallery {
+        column-count: 2;
+        column-gap: 14px;
+      }
 
-/* 제목과 설명 */
-.popup-text {
-  min-width: 0;
-  min-height: 0;
-  padding: 24px 16px 0 0;
-  text-align: left;
-  overflow-y: auto;
-  overflow-wrap: anywhere;
-}
+      .gallery a {
+        margin-bottom: 14px;
+      }
+    }
 
-.popup-text h2 {
-  margin: 0 0 20px;
-  font-size: 24px;
-  font-weight: normal;
-  line-height: 1.5;
-}
-
-.popup-text p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.9;
-  white-space: pre-line;
-}
-
-/* 중간 화면 — 갤러리 3열 */
-@media (max-width: 1000px) {
-  .gallery {
-    column-count: 3;
-  }
-}
-
-/* 작은 화면 — 팝업 위아래 배치 */
-@media (max-width: 760px) {
-  .art-popup {
-    width: 94vw;
-    height: 92vh;
-    height: 92dvh;
-    padding: 48px 16px;
-  }
-
-  .art-popup[open] {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
-    gap: 16px;
-  }
-
-  .popup-text {
-    max-height: 25dvh;
-    padding: 0;
-  }
-
-  .popup-text h2 {
-    font-size: 20px;
-    margin-bottom: 12px;
-  }
-
-  .popup-text p {
-    font-size: 14px;
-  }
-}
-
-/* 휴대폰 화면 */
-@media (max-width: 600px) {
-  .site-header {
-    padding: 22px 16px;
-    gap: 12px;
-  }
-
-  .site-name {
-    font-size: 27px;
-    letter-spacing: 2px;
-  }
-
-  .header-menu {
-    gap: 8px;
-  }
-
-  .header-menu a {
-    width: 44px;
-    height: 44px;
-  }
-
-  main {
-    padding: 25px 16px 50px;
-  }
-
-  .gallery {
-    column-count: 2;
-    column-gap: 14px;
-  }
-
-  .gallery a {
-    margin-bottom: 14px;
-  }
-}
-
-/* 움직임 줄이기 설정 */
-@media (prefers-reduced-motion: reduce) {
-  .header-menu a,
-  .gallery img {
-    transition: none;
-  }
-}
-
+    @media (prefers-reduced-motion: reduce) {
+      .header-menu a,
+      .gallery img {
+        transition: none;
+      }
+    }
   </style>
 </head>
 
 <body>
+
   <header class="site-header">
     <a class="site-name" href="index.html">지민</a>
 
     <nav class="header-menu" aria-label="주요 메뉴">
 
       <!-- 액자 -->
-      <a href="illustrations.html"
+      <a href="work.html"
          aria-label="작품 모음"
          aria-current="page">
         <svg viewBox="0 0 80 80" aria-hidden="true">
@@ -366,192 +242,39 @@
   </header>
 
   <main>
-    <h1>ILLUSTRATIONS</h1>
-    <p class="intro">그림을 누르면 크게 보고, 작품 이야기를 읽을 수 있어요.</p>
+    <h1>WORK</h1>
+    <p class="intro">그림을 누르면 작품 이야기를 읽을 수 있어요.</p>
 
-    <div class="gallery">
-
-      <!-- data-title은 제목, data-description은 설명이에요. -->
-
-      <a href="assets/work-1.jpg"
-         data-title="물가에 있는 두 인물"
-         data-description="">
-        
-        <img src="assets/work-1.jpg"
-             alt="물가에 있는 두 인물">
-      </a>
-
-      <a href="assets/work-2.jpg"
-         data-title="커다란 꽃 아래의 두 아이"
-         data-description="">
-        
-        <img src="assets/work-2.jpg"
-             alt="커다란 꽃 아래의 두 아이">
-      </a>
-
-      <a href="assets/work-3.jpg"
-         data-title="꽃을 안은 소녀"
-         data-description="꽃을 주제로 잡았던 전공 수업 중의 워크샵 작업입니다. 화려함과 간결함의 조화를 생각하며 그렸습니다. 그렇다보니 선의 정교한 사용과 생략에 집중할 수 있었습니다. 배경과 인물에 단 두 가지의 색만 쓰였으나, 선 색은 알록달록해서 은은하고 오묘한 느낌을 줍니다.">
-        
-        <img src="assets/work-3.jpg"
-             alt="꽃을 안은 소녀"
-             loading="lazy">
-      </a>
-
-      <a href="assets/work-4.jpg"
-         data-title="페이스트리 소녀"
-         data-description="빵을 주제로 잡았던 전공 수업 중의 워크샵 작업입니다. 제 그림의 지배적 요소인 연필선에 어울리도록 ‘페스츄리 걸’을 디자인했습니다. 머리는 라우겐 크로아상, 어깨는 사과잼 페스츄리, 상의는 슈크림 페스츄리, 치마는 몽블랑 페스츄리로 만들어 졌습니다. 이 일러스트에는 보이지 않지만 신발은 뺑 오 쇼콜라로 디자인했습니다.">
-        
-        <img src="assets/work-4.jpg"
-             alt="페이스트리를 연상시키는 소녀"
-             loading="lazy">
-      </a>
-
-      <a href="assets/work-5.jpg"
-         data-title="분홍 안경"
-         data-description="">
-        
-        <img src="assets/work-5.jpg"
-             alt="분홍 안경을 쓴 인물"
-             loading="lazy">
-      </a>
-
-      <a href="assets/11.jpg"
-         data-title="나도민들레"
-         data-description="">
-        
-        <img src="assets/11.jpg"
-             alt="lazy">
-      </a>
-
-      <a href="assets/13.jpg"
-         data-title="나도민들레"
-         data-description="">
-        
-        <img src="assets/13.jpg"
-             alt="lazy">
-      </a>
-
-      <a href="assets/15.jpg"
-         data-title="나도민들레"
-         data-description="">
-        
-        <img src="assets/15.jpg"
-             alt="lazy">
-      </a>
-
-      <a href="assets/다음화에계속.png"
-         data-title="다음화에 계속"
-         data-description="">
-        
-        <img src="assets/다음화에계속.png"
-             alt="lazy">
-      </a>
-
-      <a href="assets/통아합발회.jpeg"
-         data-title="통일아침 합주발표회 포스터"
-         data-description="">
-        
-        <img src="assets/통아합발회.jpeg"
-             alt="lazy">
-      </a>
-
-      <a href="assets/통일아침_그세통 포스터 칠석.jpg"
-         data-title="칠석"
-         data-description="">
-        
-        <img src="assets/통일아침_그세통 포스터 칠석.jpg"
-             alt="lazy">
-      </a>
-
-      <!-- 새 그림은 이 위에 추가하면 돼요. -->
-
-    </div>
+    <!-- 작품이 자동으로 들어가는 공간 -->
+    <div class="gallery" id="gallery"></div>
   </main>
 
-  <!-- 팝업 창 -->
-  <dialog id="art-popup"
-          class="art-popup"
-          aria-labelledby="popup-title">
-
-    <button type="button" class="popup-close" aria-label="닫기" autofocus>
-      ×
-    </button>
-
-    <img id="popup-image" class="popup-image" alt="">
-
-    <div class="popup-text">
-      <h2 id="popup-title"></h2>
-      <p id="popup-description"></p>
-    </div>
-
-  </dialog>
+  <!-- 작품 정보 불러오기 -->
+  <script src="works.js"></script>
 
   <script>
-    const popup = document.querySelector("#art-popup");
-    const popupImage = document.querySelector("#popup-image");
-    const popupTitle = document.querySelector("#popup-title");
-    const popupDescription =
-      document.querySelector("#popup-description");
+    const gallery = document.querySelector("#gallery");
 
-    // 그림을 누르면 팝업 열기
-    document.querySelectorAll(".gallery a").forEach((link) => {
-      link.addEventListener("click", (event) => {
-        const image = link.querySelector("img");
-        if (!image) return;
+    // 작품 목록을 자동으로 화면에 표시
+    works.forEach((work, index) => {
+      const link = document.createElement("a");
 
-        // 단축키를 이용한 새 탭 열기는 유지
-        if (
-          event.ctrlKey ||
-          event.metaKey ||
-          event.shiftKey ||
-          event.altKey
-        ) return;
+      link.href = "work-detail.html?id=" + encodeURIComponent(work.id);
 
-        event.preventDefault();
+      const image = document.createElement("img");
 
-        popupImage.src = link.href;
-        popupImage.alt = image.alt;
-        popupTitle.textContent =
-          link.dataset.title || image.alt || "작품";
+      // 첫 번째 사진을 갤러리 대표 이미지로 사용
+      image.src = work.images[0];
+      image.alt = work.title;
 
-        popupDescription.textContent =
-          link.dataset.description || "";
-
-        popupDescription.hidden =
-          !popupDescription.textContent.trim();
-
-        popup.showModal();
-        popup.scrollTop = 0;
-        document.querySelector(".popup-text").scrollTop = 0;
-        document.body.classList.add("popup-open");
-      });
-    });
-
-    // 닫기 버튼
-    document.querySelector(".popup-close")
-      .addEventListener("click", () => popup.close());
-
-    // 닫히면 다시 페이지 스크롤 허용
-    popup.addEventListener("close", () => {
-      document.body.classList.remove("popup-open");
-    });
-
-    // 바깥의 어두운 영역을 눌러도 닫기
-    popup.addEventListener("click", (event) => {
-      if (event.target !== popup) return;
-
-      const box = popup.getBoundingClientRect();
-
-      if (
-        event.clientX < box.left ||
-        event.clientX > box.right ||
-        event.clientY < box.top ||
-        event.clientY > box.bottom
-      ) {
-        popup.close();
+      if (index >= 2) {
+        image.loading = "lazy";
       }
+
+      link.appendChild(image);
+      gallery.appendChild(link);
     });
   </script>
+
 </body>
 </html>
