@@ -8,12 +8,10 @@ permalink: /work/
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WORK — OKKUDI</title>
 
-  <!-- 공통 상단 메뉴 디자인 -->
   <link rel="stylesheet"
         href="{{ '/assets/header.css' | relative_url }}">
 
   <style>
-    /* 기본 디자인 */
     * {
       box-sizing: border-box;
     }
@@ -26,7 +24,8 @@ permalink: /work/
       margin: 0;
       background: #fffdfa;
       color: #65535e;
-      font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-family: 'Quicksand', 'Apple SD Gothic Neo',
+                   'Malgun Gothic', sans-serif;
     }
 
     a {
@@ -38,6 +37,7 @@ permalink: /work/
       max-width: 1300px;
       margin: auto;
       padding: 55px 30px 90px;
+      text-align: center;
     }
 
     /* 페이지 제목 */
@@ -47,7 +47,6 @@ permalink: /work/
       font-size: 36px;
       font-weight: normal;
       letter-spacing: 1px;
-      text-align: center;
     }
 
     /* 소개 문구 */
@@ -57,7 +56,6 @@ permalink: /work/
       color: #8a7882;
       font-size: 15px;
       line-height: 1.9;
-      text-align: center;
     }
 
     /* 작품 유형 선택 버튼 */
@@ -81,47 +79,55 @@ permalink: /work/
       cursor: pointer;
     }
 
-    /* 꽃잎 5개의 선택 버튼 */
-.category-filter input {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  margin: 0;
-  border: none;
-  cursor: pointer;
-  background-color: transparent;
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-  transition: transform 0.2s;
+    /* 꽃 모양 버튼 */
+    .category-filter input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      margin: 0;
+      border: none;
+      cursor: pointer;
+      background-color: transparent;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: transform 0.2s;
 
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.75 6.15 A4.3 4.3 0 1 1 16.25 6.15 A4.3 4.3 0 1 1 18.88 14.23 A4.3 4.3 0 1 1 12 19.23 A4.3 4.3 0 1 1 5.12 14.23 A4.3 4.3 0 1 1 7.75 6.15 Z' fill='none' stroke='%23947d88' stroke-width='0.8' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.75 6.15 A4.3 4.3 0 1 1 16.25 6.15 A4.3 4.3 0 1 1 18.88 14.23 A4.3 4.3 0 1 1 12 19.23 A4.3 4.3 0 1 1 5.12 14.23 A4.3 4.3 0 1 1 7.75 6.15 Z' fill='none' stroke='%23947d88' stroke-width='0.8' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
 
-/* 선택된 꽃 */
-.category-filter input:checked {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.75 6.15 A4.3 4.3 0 1 1 16.25 6.15 A4.3 4.3 0 1 1 18.88 14.23 A4.3 4.3 0 1 1 12 19.23 A4.3 4.3 0 1 1 5.12 14.23 A4.3 4.3 0 1 1 7.75 6.15 Z' fill='%23947d88' stroke='%23947d88' stroke-width='0.8' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
+    /* 선택된 꽃 */
+    .category-filter input:checked {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.75 6.15 A4.3 4.3 0 1 1 16.25 6.15 A4.3 4.3 0 1 1 18.88 14.23 A4.3 4.3 0 1 1 12 19.23 A4.3 4.3 0 1 1 5.12 14.23 A4.3 4.3 0 1 1 7.75 6.15 Z' fill='%23947d88' stroke='%23947d88' stroke-width='0.8' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
 
     .category-filter label:has(input:checked) {
       color: #65535e;
     }
 
-    /* 작품 갤러리 */
+    /* 새로운 작품 갤러리 */
     .gallery {
-      column-count: 4;
-      column-gap: 24px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
     }
 
+    /* 기본 작품은 1칸 */
     .gallery a {
       display: block;
-      width: 100%;
-      margin-bottom: 24px;
-      break-inside: avoid;
+      min-width: 0;
+      grid-column: span 1;
     }
 
+    /* 가로로 긴 작품은 2칸 */
+    .gallery a.wide {
+      grid-column: span 2;
+    }
+
+    /* 작품 원본 비율 유지 */
     .gallery img {
       display: block;
       width: 100%;
@@ -151,10 +157,10 @@ permalink: /work/
       display: none;
     }
 
-    /* 중간 크기 화면 */
+    /* 태블릿 화면 */
     @media (max-width: 1000px) {
       .gallery {
-        column-count: 3;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
@@ -190,17 +196,14 @@ permalink: /work/
       }
 
       .gallery {
-        column-count: 2;
-        column-gap: 14px;
-      }
-
-      .gallery a {
-        margin-bottom: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .gallery img {
+      .gallery img,
+      .category-filter input {
         transition: none;
       }
     }
@@ -209,7 +212,6 @@ permalink: /work/
 
 <body>
 
-  <!-- 공통 상단 메뉴 불러오기 -->
   {% include site-header.html %}
 
   <main>
@@ -224,37 +226,32 @@ permalink: /work/
     <fieldset class="category-filter" aria-label="작품 유형">
 
       <label>
-        <input type="radio"
-               name="category"
-               id="filter-all"
-               checked>
+        <input type="radio" name="category"
+               id="filter-all" checked>
         All
       </label>
 
       <label>
-        <input type="radio"
-               name="category"
+        <input type="radio" name="category"
                id="filter-illustration">
         Illustration
       </label>
 
       <label>
-        <input type="radio"
-               name="category"
+        <input type="radio" name="category"
                id="filter-book">
         Book
       </label>
 
       <label>
-        <input type="radio"
-               name="category"
+        <input type="radio" name="category"
                id="filter-animation">
         Animation
       </label>
 
     </fieldset>
 
-    <!-- 작품 자동 불러오기 -->
+    <!-- 작품 갤러리 -->
     <div class="gallery">
 
       {% assign sorted_works = site.works | sort: "order" %}
@@ -264,11 +261,9 @@ permalink: /work/
         <a href="{{ work.url | relative_url }}"
            data-category="{{ work.category | default: 'Illustration' | downcase | escape }}">
 
-          
-        <img src="{{ work.cover | default: work.images.first | relative_url }}"
-             alt="{{ work.title | escape }}"
-             loading="lazy">
-
+          <img src="{{ work.cover | default: work.images.first | relative_url }}"
+               alt="{{ work.title | escape }}"
+               loading="lazy">
 
         </a>
 
@@ -277,6 +272,29 @@ permalink: /work/
     </div>
 
   </main>
+
+  <!-- 이미지 가로세로 비율 자동 확인 -->
+  <script>
+    document.querySelectorAll('.gallery img').forEach(img => {
+
+      function adjustSize() {
+        if (!img.naturalWidth || !img.naturalHeight) {
+          return;
+        }
+
+        const ratio = img.naturalWidth / img.naturalHeight;
+
+        img.closest('a').classList.toggle('wide', ratio >= 1.2);
+      }
+
+      img.addEventListener('load', adjustSize);
+
+      if (img.complete) {
+        adjustSize();
+      }
+
+    });
+  </script>
 
 </body>
 </html>
