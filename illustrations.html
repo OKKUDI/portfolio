@@ -144,209 +144,168 @@
        작품 팝업 디자인
        ======================================== */
 
-    .art-popup {
-      width: 90vw;
-      max-width: 1200px;
-      height: 90vh;
-      height: 90dvh;
-      max-height: 90vh;
-      max-height: 90dvh;
-      padding: 32px;
-      margin: auto;
-      border: none;
-      border-radius: 12px;
-      background: #fffdfa;
-      color: #65535e;
-      overflow: hidden;
-    }
+    /* 작품 팝업 */
+.art-popup {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 90vw;
+  max-width: 1200px;
+  height: 90vh;
+  height: 90dvh;
+  padding: 32px;
+  border: none;
+  border-radius: 12px;
+  background: #fffdfa;
+  color: #65535e;
+  overflow: hidden;
+}
 
-    /* 팝업이 열렸을 때 좌우 배치 */
-    .art-popup[open] {
-      display: grid;
+/* 팝업 내부 배치 */
+.art-popup[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 40px;
+}
 
-      /* 그림 60%, 설명 40% */
-      grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+/* 뒤쪽 어두운 배경 */
+.art-popup::backdrop {
+  background: rgba(35, 28, 32, 0.7);
+}
 
-      /* 첫 번째 줄은 닫기 버튼,
-         두 번째 줄은 그림과 설명 */
-      grid-template-rows: auto minmax(0, 1fr);
+/* 닫기 버튼 — X만 표시 */
+.popup-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #65535e;
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+}
 
-      column-gap: 40px;
-      row-gap: 16px;
-    }
+/* 작품 이미지 */
+.popup-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+}
 
-    /* 뒤쪽의 어두운 배경 */
-    .art-popup::backdrop {
-      background: rgba(35, 28, 32, 0.7);
-    }
+/* 제목과 설명 */
+.popup-text {
+  min-width: 0;
+  min-height: 0;
+  padding: 24px 16px 0 0;
+  text-align: left;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
 
-    /* 닫기 버튼 — 오른쪽 위 */
-    .popup-close {
-      grid-column: 1 / -1;
-      grid-row: 1;
-      justify-self: end;
-      display: block;
-      margin: 0;
-      padding: 10px 16px;
-      border: 1px solid #d9cbd2;
-      border-radius: 30px;
-      background: #fffdfa;
-      color: inherit;
-      font: inherit;
-      cursor: pointer;
-    }
+.popup-text h2 {
+  margin: 0 0 20px;
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 1.5;
+}
 
-    /* 작품 이미지 — 왼쪽 영역 */
-    .popup-image {
-      grid-column: 1;
-      grid-row: 2;
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-width: 0;
-      min-height: 0;
+.popup-text p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
 
-      /* 그림이 잘리지 않도록 원본 비율 유지 */
-      object-fit: contain;
+/* 중간 화면 — 갤러리 3열 */
+@media (max-width: 1000px) {
+  .gallery {
+    column-count: 3;
+  }
+}
 
-      /* 왼쪽 영역 안에서 중앙 정렬 */
-      object-position: center;
-    }
+/* 작은 화면 — 팝업 위아래 배치 */
+@media (max-width: 760px) {
+  .art-popup {
+    width: 94vw;
+    height: 92vh;
+    height: 92dvh;
+    padding: 48px 16px;
+  }
 
-    /* 제목과 설명 — 오른쪽 영역 */
-    .popup-text {
-      grid-column: 2;
-      grid-row: 2;
-      align-self: start;
-      width: 100%;
-      min-width: 0;
-      min-height: 0;
-      max-height: 100%;
-      margin: 0;
-      padding: 24px 16px 12px 0;
+  .art-popup[open] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 16px;
+  }
 
-      /* 글자를 왼쪽으로 정렬 */
-      text-align: left;
+  .popup-text {
+    max-height: 25dvh;
+    padding: 0;
+  }
 
-      overflow-y: auto;
-      overflow-wrap: anywhere;
-    }
+  .popup-text h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
 
-    /* 작품 제목 */
-    .popup-text h2 {
-      margin: 0 0 20px;
-      font-size: 24px;
-      font-weight: normal;
-      line-height: 1.5;
-    }
+  .popup-text p {
+    font-size: 14px;
+  }
+}
 
-    /* 작품 설명 */
-    .popup-text p {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.9;
-      white-space: pre-line;
-    }
+/* 휴대폰 화면 */
+@media (max-width: 600px) {
+  .site-header {
+    padding: 22px 16px;
+    gap: 12px;
+  }
 
+  .site-name {
+    font-size: 27px;
+    letter-spacing: 2px;
+  }
 
-    /* ========================================
-       화면 크기에 따른 디자인
-       ======================================== */
+  .header-menu {
+    gap: 8px;
+  }
 
-    /* 중간 화면은 3열 */
-    @media (max-width: 1000px) {
-      .gallery {
-        column-count: 3;
-      }
-    }
+  .header-menu a {
+    width: 44px;
+    height: 44px;
+  }
 
-    /* 작은 화면에서는 팝업을 위아래로 배치 */
-    @media (max-width: 760px) {
-      .art-popup {
-        width: 94vw;
-        height: 92vh;
-        height: 92dvh;
-        max-height: 92vh;
-        max-height: 92dvh;
-        padding: 16px;
-      }
+  main {
+    padding: 25px 16px 50px;
+  }
 
-      .art-popup[open] {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto minmax(0, 1fr) auto;
-        gap: 16px;
-      }
+  .gallery {
+    column-count: 2;
+    column-gap: 14px;
+  }
 
-      .popup-image {
-        grid-column: 1;
-        grid-row: 2;
-        object-position: center;
-      }
+  .gallery a {
+    margin-bottom: 14px;
+  }
+}
 
-      .popup-text {
-        grid-column: 1;
-        grid-row: 3;
-        max-height: 25vh;
-        max-height: 25dvh;
-        padding: 0 4px 8px;
-      }
-
-      .popup-text h2 {
-        font-size: 20px;
-        margin-bottom: 12px;
-      }
-
-      .popup-text p {
-        font-size: 14px;
-      }
-    }
-
-    /* 휴대폰 화면 */
-    @media (max-width: 600px) {
-      .site-header {
-        padding: 22px 16px;
-        gap: 12px;
-      }
-
-      .site-name {
-        font-size: 27px;
-        letter-spacing: 2px;
-      }
-
-      .header-menu {
-        gap: 8px;
-      }
-
-      .header-menu a {
-        width: 44px;
-        height: 44px;
-      }
-
-      main {
-        padding: 25px 16px 50px;
-      }
-
-      .gallery {
-        column-count: 2;
-        column-gap: 14px;
-      }
-
-      .gallery a {
-        margin-bottom: 14px;
-      }
-
-      .art-popup {
-        padding: 14px;
-      }
-    }
-
-    /* 움직임 줄이기 설정 */
-    @media (prefers-reduced-motion: reduce) {
-      .header-menu a,
-      .gallery img {
-        transition: none;
-      }
-    }
+/* 움직임 줄이기 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .header-menu a,
+  .gallery img {
+    transition: none;
+  }
+}
 
   </style>
 </head>
@@ -515,8 +474,8 @@
           class="art-popup"
           aria-labelledby="popup-title">
 
-    <button type="button" class="popup-close" autofocus>
-      닫기 ×
+    <button type="button" class="popup-close" aria-label="닫기" autofocus>
+      ×
     </button>
 
     <img id="popup-image" class="popup-image" alt="">
