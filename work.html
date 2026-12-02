@@ -1,4 +1,6 @@
-
+---
+permalink: /work/
+---
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -187,94 +189,94 @@
 
 <body>
 
-  <header class="site-header">
-    <a class="site-name" href="index.html">지민</a>
+  
+<header class="site-header">
 
-    <nav class="header-menu" aria-label="주요 메뉴">
+  <a class="site-name"
+     href="{{ '/index.html' | relative_url }}">지민</a>
 
-      <!-- 액자 -->
-      <a href="work.html"
-         aria-label="작품 모음"
-         aria-current="page">
-        <svg viewBox="0 0 80 80" aria-hidden="true">
-          <path d="M32 10 L65 12 L63 51 L31 49 Z"/>
-          <path d="M12 43 L42 38 L47 68 L17 72 Z"/>
-        </svg>
-      </a>
+  <nav class="header-menu" aria-label="주요 메뉴">
 
-      <!-- 책 -->
-      <a href="books.html" aria-label="그림책">
-        <svg viewBox="0 0 80 80" aria-hidden="true">
-          <path d="M20 14 Q39 18 60 10 L61 64 Q40 59 20 65 Z"/>
-          <path d="M25 17 L25 60"/>
-          <path d="M20 65 Q41 64 61 68"/>
-        </svg>
-      </a>
+    <!-- 액자 -->
+    <a href="{{ '/work/' | relative_url }}"
+       aria-label="작품 모음"
+       aria-current="page">
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M32 10 L65 12 L63 51 L31 49 Z"/>
+        <path d="M12 43 L42 38 L47 68 L17 72 Z"/>
+      </svg>
+    </a>
 
-      <!-- 얼굴 -->
-      <a href="about.html" aria-label="작가 소개">
-        <svg viewBox="0 0 80 80" aria-hidden="true">
-          <path d="M16 46 C8 8 68 5 65 46"/>
-          <path d="M21 37 C21 16 59 16 59 38 L58 49 C55 70 25 70 22 49 Z"/>
-          <path d="M22 37 Q32 34 34 23"/>
-          <path d="M34 24 Q36 36 43 36"/>
-          <path d="M43 24 Q47 36 58 38"/>
-          <path d="M20 43 C9 36 10 57 23 53"/>
-          <path d="M60 43 C71 36 70 57 58 53"/>
-          <circle cx="31" cy="44" r="1.5"/>
-          <circle cx="49" cy="44" r="1.5"/>
-          <path d="M36 53 Q40 57 44 53"/>
-        </svg>
-      </a>
+    <!-- 책 -->
+    <a href="{{ '/books.html' | relative_url }}"
+       aria-label="그림책">
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M20 14 Q39 18 60 10 L61 64 Q40 59 20 65 Z"/>
+        <path d="M25 17 L25 60"/>
+        <path d="M20 65 Q41 64 61 68"/>
+      </svg>
+    </a>
 
-      <!-- 새 -->
-      <a href="contact.html" aria-label="연락처와 SNS">
-        <svg viewBox="0 0 80 80" aria-hidden="true">
-          <path d="M18 42 C11 23 29 18 39 30 Q53 23 64 26 L74 13 L67 37 C61 64 31 68 18 42 Z"/>
-          <path d="M17 36 L7 44 L20 42"/>
-          <path d="M39 39 Q47 50 58 38"/>
-          <circle cx="24" cy="33" r="1"/>
-          <path d="M40 61 L37 68 M47 60 L45 67"/>
-        </svg>
-      </a>
+    <!-- 얼굴 -->
+    <a href="{{ '/about.html' | relative_url }}"
+       aria-label="작가 소개">
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M16 46 C8 8 68 5 65 46"/>
+        <path d="M21 37 C21 16 59 16 59 38 L58 49 C55 70 25 70 22 49 Z"/>
+        <path d="M22 37 Q32 34 34 23"/>
+        <path d="M34 24 Q36 36 43 36"/>
+        <path d="M43 24 Q47 36 58 38"/>
+        <path d="M20 43 C9 36 10 57 23 53"/>
+        <path d="M60 43 C71 36 70 57 58 53"/>
+        <circle cx="31" cy="44" r="1.5"/>
+        <circle cx="49" cy="44" r="1.5"/>
+        <path d="M36 53 Q40 57 44 53"/>
+      </svg>
+    </a>
 
-    </nav>
-  </header>
+    <!-- 새 -->
+    <a href="{{ '/contact.html' | relative_url }}"
+       aria-label="연락처와 SNS">
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M18 42 C11 23 29 18 39 30 Q53 23 64 26 L74 13 L67 37 C61 64 31 68 18 42 Z"/>
+        <path d="M17 36 L7 44 L20 42"/>
+        <path d="M39 39 Q47 50 58 38"/>
+        <circle cx="24" cy="33" r="1"/>
+        <path d="M40 61 L37 68 M47 60 L45 67"/>
+      </svg>
+    </a>
+
+  </nav>
+
+</header>
+
 
   <main>
     <h1>WORK</h1>
     <p class="intro">그림을 누르면 작품 이야기를 읽을 수 있어요.</p>
 
     <!-- 작품이 자동으로 들어가는 공간 -->
-    <div class="gallery" id="gallery"></div>
+    
+<div class="gallery">
+
+  {% assign sorted_works = site.works | sort: "order" %}
+
+  {% for work in sorted_works %}
+
+    <a href="{{ work.url | relative_url }}">
+      <img src="{{ work.images.first | relative_url }}"
+           alt="{{ work.title | escape }}"
+           loading="lazy">
+    </a>
+
+  {% endfor %}
+
+</div>
+
   </main>
 
   <!-- 작품 정보 불러오기 -->
-  <script src="works.js"></script>
-
-  <script>
-    const gallery = document.querySelector("#gallery");
-
-    // 작품 목록을 자동으로 화면에 표시
-    works.forEach((work, index) => {
-      const link = document.createElement("a");
-
-      link.href = "work-detail.html?id=" + encodeURIComponent(work.id);
-
-      const image = document.createElement("img");
-
-      // 첫 번째 사진을 갤러리 대표 이미지로 사용
-      image.src = work.images[0];
-      image.alt = work.title;
-
-      if (index >= 2) {
-        image.loading = "lazy";
-      }
-
-      link.appendChild(image);
-      gallery.appendChild(link);
-    });
-  </script>
+  
 
 </body>
 </html>
