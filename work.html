@@ -264,9 +264,11 @@ permalink: /work/
         <a href="{{ work.url | relative_url }}"
            data-category="{{ work.category | default: 'Illustration' | downcase | escape }}">
 
-          <img src="{{ work.images.first | relative_url }}"
-               alt="{{ work.title | escape }}"
-               loading="lazy">
+          
+        <img src="{{ work.cover | default: work.images.first | relative_url }}"
+             alt="{{ work.title | escape }}"
+             loading="lazy">
+
 
         </a>
 
