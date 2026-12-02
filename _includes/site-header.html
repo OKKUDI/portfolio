@@ -1,0 +1,28 @@
+
+<header class="site-header">
+
+  <a class="site-name"
+     href="{{ '/index.html' | relative_url }}">
+    지민
+  </a>
+
+  <nav class="header-menu" aria-label="주요 메뉴">
+
+    <a href="{{ '/work/' | relative_url }}"
+       {% if page.url contains '/work/' %}class="active"{% endif %}>
+      WORK
+    </a>
+
+    <a href="{{ '/about.html' | relative_url }}"
+       {% if page.url == '/about.html' %}class="active"{% endif %}>
+      ABOUT
+    </a>
+
+    <a href="{{ '/contact.html' | relative_url }}"
+       {% if page.url == '/contact.html' %}class="active"{% endif %}>
+      CONTACT
+    </a>
+
+  </nav>
+
+</header>
