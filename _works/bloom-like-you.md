@@ -2,7 +2,7 @@
 title: "나도 민들레"
 category: Book
 description: ""
-cover: "/assets/나도 민들레/_나도민들레 표지그림.png"
+cover: "/assets/나도 민들레/cover.png"
 images:
   - "/assets/나도 민들레/02.jpg"
   - "/assets/나도 민들레/06.jpg"
