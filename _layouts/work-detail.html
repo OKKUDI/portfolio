@@ -6,7 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }} — OKKUDI</title>
 
+  <!-- 공통 상단 메뉴 및 서체 -->
+  <link rel="stylesheet"
+        href="{{ '/assets/header.css' | relative_url }}">
+
   <style>
+    /* 기본 디자인 */
     * {
       box-sizing: border-box;
     }
@@ -19,67 +24,12 @@
       margin: 0;
       background: #fffdfa;
       color: #65535e;
-      font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-family: 'Quicksand', 'Apple SD Gothic Neo',
+                   'Malgun Gothic', sans-serif;
     }
 
     a {
       color: inherit;
-    }
-
-    /* 상단 메뉴 */
-    .site-header {
-      max-width: 1300px;
-      margin: auto;
-      padding: 35px 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .site-name {
-      color: #795f6d;
-      font-family: Georgia, serif;
-      font-size: 42px;
-      letter-spacing: 5px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .header-menu {
-      display: flex;
-      align-items: center;
-      gap: clamp(20px, 5vw, 70px);
-    }
-
-    .header-menu a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 65px;
-      height: 65px;
-      color: #947d88;
-      border-radius: 12px;
-      transition: transform 0.2s, color 0.2s;
-    }
-
-    .header-menu a:hover {
-      transform: translateY(-4px);
-      color: #674955;
-    }
-
-    .header-menu .active {
-      color: #674955;
-    }
-
-    .header-menu svg {
-      width: 100%;
-      height: 100%;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
     }
 
     a:focus-visible {
@@ -114,7 +64,7 @@
       overflow-wrap: anywhere;
     }
 
-    /* 작품 사진 */
+    /* 작품 사진 배치 */
     .work-images {
       display: flex;
       flex-direction: column;
@@ -122,6 +72,7 @@
       gap: 30px;
     }
 
+    /* 작품 사진 크기 */
     .work-images img {
       display: block;
       max-width: 800px;
@@ -134,7 +85,6 @@
       display: inline-block;
       margin-top: 60px;
       padding-bottom: 6px;
-      font-family: Georgia, serif;
       font-size: 17px;
       color: #795f6d;
       text-decoration: none;
@@ -149,25 +99,6 @@
 
     /* 휴대폰 화면 */
     @media (max-width: 600px) {
-      .site-header {
-        padding: 22px 16px;
-        gap: 12px;
-      }
-
-      .site-name {
-        font-size: 27px;
-        letter-spacing: 2px;
-      }
-
-      .header-menu {
-        gap: 8px;
-      }
-
-      .header-menu a {
-        width: 44px;
-        height: 44px;
-      }
-
       .work-detail {
         padding: 35px 16px 60px;
       }
@@ -193,91 +124,31 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .header-menu a,
       .return-link {
         transition: none;
       }
     }
   </style>
-
-  <link rel="stylesheet"
-        href="{{ '/assets/header.css' | relative_url }}">
-
 </head>
 
 <body>
 
-  <header class="site-header">
-    <a class="site-name"
-       href="{{ '/index.html' | relative_url }}">지민</a>
-
-    <nav class="header-menu" aria-label="주요 메뉴">
-
-      <!-- 액자 -->
-      <a href="{{ '/work/' | relative_url }}"
-         aria-label="작품 모음"
-         class="active">
-        <svg viewBox="0 0 80 80" aria-hidden="true">
-          <path d="M32 10 L65 12 L63 51 L31 49 Z"/>
-          <path d="M12 43 L42 38 L47 68 L17 72 Z"/>
-        </svg>
-      </a>
-
-      <!-- 책 -->
-      <a href="{{ '/books.html' | relative_url }}"
-         aria-label="그림책">
-        <svg viewBox="0 0 80 80" aria-hidden="true">
-          <path d="M20 14 Q39 18 60 10 L61 64 Q40 59 20 65 Z"/>
-          <path d="M25 17 L25 60"/>
-          <path d="M20 65 Q41 64 61 68"/>
-        </svg>
-      </a>
-
-      <!-- 얼굴 -->
-      <a href="{{ '/about.html' | relative_url }}"
-         aria-label="작가 소개">
-        <svg viewBox="0 0 80 80" aria-hidden="true">
-          <path d="M16 46 C8 8 68 5 65 46"/>
-          <path d="M21 37 C21 16 59 16 59 38 L58 49 C55 70 25 70 22 49 Z"/>
-          <path d="M22 37 Q32 34 34 23"/>
-          <path d="M34 24 Q36 36 43 36"/>
-          <path d="M43 24 Q47 36 58 38"/>
-          <path d="M20 43 C9 36 10 57 23 53"/>
-          <path d="M60 43 C71 36 70 57 58 53"/>
-          <circle cx="31" cy="44" r="1.5"/>
-          <circle cx="49" cy="44" r="1.5"/>
-          <path d="M36 53 Q40 57 44 53"/>
-        </svg>
-      </a>
-
-      <!-- 새 -->
-      <a href="{{ '/contact.html' | relative_url }}"
-         aria-label="연락처와 SNS">
-        <svg viewBox="0 0 80 80" aria-hidden="true">
-          <path d="M18 42 C11 23 29 18 39 30 Q53 23 64 26 L74 13 L67 37 C61 64 31 68 18 42 Z"/>
-          <path d="M17 36 L7 44 L20 42"/>
-          <path d="M39 39 Q47 50 58 38"/>
-          <circle cx="24" cy="33" r="1"/>
-          <path d="M40 61 L37 68 M47 60 L45 67"/>
-        </svg>
-      </a>
-
-    </nav>
-  </header>
+  <!-- 최신 공통 상단 메뉴 -->
+  {% include site-header.html %}
 
   <main class="work-detail">
 
-    <!-- 작품 제목 자동 표시 -->
+    <!-- 작품 제목 -->
     <h1 class="work-title">
       {{ page.title | escape }}
     </h1>
 
-    <!-- 작품 설명 자동 표시 -->
+    <!-- 작품 설명 -->
     {% if page.description and page.description != "" %}
       <p class="work-description">{{ page.description | escape }}</p>
     {% endif %}
 
-    <!-- 작품 사진 자동 표시 -->
+    <!-- 작품 사진 -->
     <div class="work-images">
       {% for image in page.images %}
         <img src="{{ image | relative_url }}"
@@ -295,4 +166,3 @@
 
 </body>
 </html>
-
