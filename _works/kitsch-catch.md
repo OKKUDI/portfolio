@@ -8,5 +8,5 @@ cover: "/assets/kitsch-catch.jpg"
 images:
   - "/assets/kitsch-catch-2.jpg"
   - "/assets/kitsch-catch-3.png"
-order: 790
+work_date: "2024-10-08"
 ---
