@@ -19,5 +19,5 @@ images:
   - "/assets/나도 민들레/13.jpg"
   - "/assets/나도 민들레/15.jpg"
   - "/assets/나도 민들레/18.jpg"
-order: 6
+order: 200
 ---
