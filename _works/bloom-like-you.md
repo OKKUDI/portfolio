@@ -9,7 +9,7 @@ description: |
   두 꽃은 서로를 의지하며 뿌리를 내리고, 자라나는 시간 속 성장통을 겪습니다.
   아프고 불안한 마음을 차근차근 이겨내면서, 스스로가 어떤 존재인지를 만들어 나갑니다.
   
-cover: "/assets/나도 민들레/cover.png"
+cover: "/assets/나도 민들레/표지만.jpg"
 images:
   - "/assets/나도 민들레/02.jpg"
   - "/assets/나도 민들레/06.jpg"
