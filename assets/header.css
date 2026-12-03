@@ -281,23 +281,24 @@ body:has(> .site-footer) > main {
 }
 
 
-{`/* 하단바 크기 축소 */
+/* 하단바 크기 축소 */
 
 .site-footer {
-  padding: ${top}px 20px ${bottom}px;
+  padding: 28px 20px 32px;
 }
 
 .footer-socials {
-  gap: ${gap}px;
+  gap: 25px;
 }
 
 .footer-socials a {
-  width: ${size}px;
-  height: ${size}px;
+  width: 20px;
+  height: 20px;
 }
 
 .footer-copyright {
   margin: 10px 0 0;
-  font-size: ${font}px;
+  font-size: 11px;
   letter-spacing: 2px;
-}`}
+  line-height: 1.5;
+}
