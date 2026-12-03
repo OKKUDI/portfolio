@@ -312,16 +312,117 @@
     © OKKUDI. All rights reserved.
   </footer>
 
-  <script>
-    const form = document.querySelector('.contact-form');
+  
+<script>
+  const form = document.querySelector('.contact-form');
+  const button = form.querySelector('.send-button');
 
-    form.addEventListener('submit', function(event) {
-      if (form.action.includes('YOUR_FORM_ID')) {
-        event.preventDefault();
-        alert('문의 양식 준비 중입니다. 이메일로 연락해 주세요.');
+  /* 전송 상태 안내 */
+  const status = document.createElement('p');
+
+  status.setAttribute('role', 'status');
+  status.style.textAlign = 'center';
+  status.style.fontSize = '14px';
+  status.style.color = '#795f6d';
+
+  form.appendChild(status);
+
+  form.addEventListener('submit', async function(event) {
+
+    /* 외부 감사 페이지로 이동하지 않도록 */
+    event.preventDefault();
+
+    const data = new FormData(form);
+
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    status.textContent = '';
+
+    try {
+
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+
+        /* 전송 성공 화면 */
+        form.reset();
+        form.style.display = 'none';
+
+        const thankYou = document.createElement('div');
+
+        thankYou.style.cssText = `
+          text-align: center;
+          padding: 35px 0 45px;
+          color: #795f6d;
+        `;
+
+        thankYou.setAttribute('role', 'status');
+
+        thankYou.innerHTML = `
+          <div style="
+            font-size: 38px;
+            color: #D9A7B9;
+            margin-bottom: 20px;
+          ">♡</div>
+
+          <h2 style="
+            font-size: 30px;
+            font-weight: 400;
+            margin-bottom: 24px;
+          ">Thank you!</h2>
+
+          <p style="
+            font-size: 14px;
+            line-height: 2;
+          ">
+            소중한 메시지가 잘 전달되었습니다.<br>
+            확인 후 답변드리겠습니다. 감사합니다 ♡
+          </p>
+
+          <button type="button"
+                  class="send-button return-button"
+                  style="width: auto; margin-top: 25px;">
+            Return to Contact
+          </button>
+        `;
+
+        form.after(thankYou);
+
+        thankYou.querySelector('.return-button')
+          .addEventListener('click', function() {
+            thankYou.remove();
+            form.style.display = '';
+          });
+
+      } else {
+
+        status.textContent = response.status === 429
+          ? '잠시 후 다시 시도해 주세요.'
+          : '전송에 실패했습니다. 다시 시도해 주세요.';
+
       }
-    });
-  </script>
+
+    } catch (error) {
+
+      status.textContent =
+        '연결을 확인하거나 이메일로 문의해 주세요.';
+
+    } finally {
+
+      button.disabled = false;
+      button.textContent = 'Send ♥';
+
+    }
+
+  });
+</script>
+
 
 </body>
 </html>
