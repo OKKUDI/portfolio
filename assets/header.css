@@ -284,7 +284,7 @@ body:has(> .site-footer) > main {
 /* 하단바 크기 축소 */
 
 .site-footer {
-  padding: 28px 20px 32px;
+  padding: 33px 20px 40px;
 }
 
 .footer-socials {
