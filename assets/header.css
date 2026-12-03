@@ -2,6 +2,7 @@
 /* 구글 웹폰트 불러오기 */
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Gaegu:wght@700&display=swap');
 
+
 /* 홈페이지 기본 서체 */
 html body {
   font-family: 'Quicksand', 'Apple SD Gothic Neo',
@@ -9,27 +10,62 @@ html body {
   font-weight: 400;
 }
 
-/* 상단 이름과 메뉴 */
+
+/* 상단 메뉴 전체 */
 .site-header {
-  max-width: 1300px;
-  margin: auto;
-  padding: 35px 30px;
+  position: relative;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+
+  margin: 0 auto 15px;
+
+  padding: 35px max(30px, calc((100% - 1240px) / 2));
+
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 30px;
+
+  background-color: #EBD1D8;
 }
+
+
+/* 상단 메뉴 하단의 레이스 장식 */
+.site-header::after {
+  content: "";
+  position: absolute;
+
+  top: 100%;
+  left: 0;
+  right: 0;
+
+  height: 15px;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='15' viewBox='0 0 42 15'%3E%3Cpath d='M0 0H42V3.6Q21 25.5 0 3.6Z' fill='%23EBD1D8'/%3E%3Cg fill='%23FFFDFA'%3E%3Ccircle cx='21' cy='5.7' r='2.5'/%3E%3Ccircle cx='10.5' cy='4.2' r='1.45'/%3E%3Ccircle cx='31.5' cy='4.2' r='1.45'/%3E%3C/g%3E%3Cpath d='M3 2.7Q21 19.8 39 2.7' fill='none' stroke='%23FFFDFA' stroke-width='.8' stroke-dasharray='1 1.7' stroke-linecap='round'/%3E%3C/svg%3E");
+
+  background-repeat: repeat-x;
+  background-size: 42px 15px;
+  background-position: center top;
+
+  pointer-events: none;
+}
+
 
 /* 왼쪽 작가 이름 */
 body .site-name {
   color: #795f6d;
+
   font-family: 'Gaegu', sans-serif;
   font-weight: 700;
   font-size: 40px;
   letter-spacing: 2px;
+
   text-decoration: none;
   white-space: nowrap;
 }
+
 
 /* 오른쪽 메뉴 */
 .header-menu {
@@ -38,25 +74,38 @@ body .site-name {
   gap: 40px;
 }
 
+
 .header-menu a {
-  color: #947d88;
+  color: #795f6d;
+
   font-size: 16px;
   font-weight: 500;
   letter-spacing: 1.5px;
+
   text-decoration: none;
   transition: color 0.2s;
 }
+
 
 /* 마우스를 올렸을 때 */
 .header-menu a:hover {
   color: #674955;
 }
 
+
 /* 현재 선택된 메뉴 */
 .header-menu a.active {
-  color: #674955;
-  border-bottom: 1px solid #674955;
+  color: #795f6d;
+  border-bottom: 1px solid #795f6d;
 }
+
+
+/* 키보드로 메뉴를 선택할 때 */
+.site-header a:focus-visible {
+  outline: 2px solid #795f6d;
+  outline-offset: 5px;
+}
+
 
 /* 돌아가기 및 저작권 문구 서체 */
 body .return-link,
@@ -64,8 +113,10 @@ body .copyright {
   font-family: 'Quicksand', sans-serif;
 }
 
+
 /* 휴대폰 화면 */
 @media (max-width: 600px) {
+
   .site-header {
     padding: 22px 16px;
     gap: 12px;
@@ -84,10 +135,15 @@ body .copyright {
     font-size: 12px;
     letter-spacing: 0.5px;
   }
+
 }
 
+
+/* 애니메이션 최소화 설정 */
 @media (prefers-reduced-motion: reduce) {
+
   .header-menu a {
     transition: none;
   }
+
 }
