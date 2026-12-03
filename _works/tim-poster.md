@@ -3,11 +3,11 @@ title: "통일아침 합주발표회"
 category: Illustration
 description: |
   2025
-  
+
   서울과학기술대학교 중앙밴드동아리 통일아침
   합주발표회 공연 포스터
 
 images:
-  - "/assets/통아합발회.jpeg"
-order: 750
+  - "/assets/tim-poster.jpeg"
+work_date: "2025-04-07"
 ---
