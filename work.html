@@ -254,7 +254,7 @@ permalink: /work/
     <!-- 작품 갤러리 -->
     <div class="gallery">
 
-      {% assign sorted_works = site.works | sort: "order" %}
+      {% assign sorted_works = site.works | sort: "work_date", "first" | reverse %}
 
       {% for work in sorted_works %}
 
