@@ -279,3 +279,25 @@ body:has(> .site-footer) > main {
   }
 
 }
+
+
+{`/* 하단바 크기 축소 */
+
+.site-footer {
+  padding: ${top}px 20px ${bottom}px;
+}
+
+.footer-socials {
+  gap: ${gap}px;
+}
+
+.footer-socials a {
+  width: ${size}px;
+  height: ${size}px;
+}
+
+.footer-copyright {
+  margin: 10px 0 0;
+  font-size: ${font}px;
+  letter-spacing: 2px;
+}`}
