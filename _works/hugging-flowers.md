@@ -11,5 +11,5 @@ description: |
 
 images:
   - /assets/work-3.jpg
-order: 3
+order: 800
 ---
