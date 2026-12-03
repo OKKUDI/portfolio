@@ -13,5 +13,5 @@ description: |
 images:
   - /assets/work-4.jpg
   - /assets/pastrygirl-design.png
-order: 801
+order: 800
 ---
