@@ -8,6 +8,6 @@ description: |
   합주발표회 공연 포스터
 
 images:
-  - "/assets/통아합발회.jpeg"
+  - "/assets/tim-poster.jpeg"
 order: 750
 ---
