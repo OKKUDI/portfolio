@@ -10,6 +10,6 @@ description: |
   선 색은 알록달록해서 은은하고 오묘한 느낌을 줍니다.
 
 images:
-  - /assets/work-3.jpg
+  - /assets/2024/work-3.jpg
 work_date: "2024-04-04"
 ---
