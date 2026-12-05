@@ -5,6 +5,6 @@ description: |
   작품 설명을 입력해 주세요.
 
 images:
-  - "/assets/picking-world.jpeg"
+  - "/assets/2026/picking-world.jpeg"
 work_date: "2026-11-29"
 ---
