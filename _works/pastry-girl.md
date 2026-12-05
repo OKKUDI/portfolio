@@ -11,7 +11,7 @@ description: |
   이 그림에는 보이지 않지만, 신발은 뺑 오 쇼콜라로 디자인했습니다.
 
 images:
-  - /assets/work-4.jpg
-  - /assets/pastrygirl-design.png
+  - /assets/2024/work-4.jpg
+  - /assets/2024/pastrygirl-design.png
 work_date: "2024-04-11"
 ---
