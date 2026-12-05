@@ -8,6 +8,6 @@ description: |
   합주발표회 공연 포스터
 
 images:
-  - "/assets/tim-poster.jpeg"
+  - "/assets/2025/tim-poster.jpeg"
 work_date: "2025-04-07"
 ---
