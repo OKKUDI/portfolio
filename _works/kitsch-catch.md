@@ -4,7 +4,7 @@ category: Illustration
 description: |
   2024
 
-cover: "/assets/kitsch-catch.jpg"
+cover: "/assets/2024/kitsch-catch.jpg"
 images:
   - "/assets/2024/kitsch-catch-2.jpg"
   - "/assets/2024/kitsch-catch-3.png"
