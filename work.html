@@ -107,25 +107,28 @@ permalink: /work/
       color: #65535e;
     }
 
-    /* 새로운 작품 갤러리 */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px;
-      align-items: start;
-    }
+    /* 메이슨리 갤러리 */
+.gallery {
+  --columns: 4;
+  --gap: 20px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--gap);
+}
 
-    /* 기본 작품은 1칸 */
-    .gallery a {
-      display: block;
-      min-width: 0;
-      grid-column: span 1;
-    }
+.gallery.masonry-ready {
+  display: block;
+}
 
-    /* 가로로 긴 작품은 2칸 */
-    .gallery a.wide {
-      grid-column: span 2;
-    }
+.gallery a {
+  display: block;
+  min-width: 0;
+}
+
+.gallery.masonry-ready a {
+  position: absolute;
+}
 
     /* 작품 원본 비율 유지 */
     .gallery img {
@@ -196,8 +199,9 @@ permalink: /work/
       }
 
       .gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
+  --columns: 2;
+  --gap: 14px;
+}
       }
     }
 
@@ -273,28 +277,63 @@ permalink: /work/
 
   </main>
 
-  <!-- 이미지 가로세로 비율 자동 확인 -->
-  <script>
-    document.querySelectorAll('.gallery img').forEach(img => {
+  <!-- 메이슨리 자동 배치 -->
+<script>
+  const gallery = document.querySelector('.gallery');
+  const items = [...gallery.querySelectorAll('a')];
 
-      function adjustSize() {
-        if (!img.naturalWidth || !img.naturalHeight) {
-          return;
-        }
+  function layoutMasonry() {
+    const style = getComputedStyle(gallery);
+    const columns = Number(
+      style.getPropertyValue('--columns')
+    );
+    const gap = parseFloat(
+      style.getPropertyValue('--gap')
+    );
 
-        const ratio = img.naturalWidth / img.naturalHeight;
+    const width =
+      (gallery.clientWidth - gap * (columns - 1)) / columns;
 
-        img.closest('a').classList.toggle('wide', ratio >= 1.2);
+    const heights = Array(columns).fill(0);
+
+    gallery.classList.add('masonry-ready');
+
+    items.forEach(item => {
+      if (getComputedStyle(item).display === 'none') {
+        return;
       }
 
-      img.addEventListener('load', adjustSize);
+      const column = heights.indexOf(
+        Math.min(...heights)
+      );
 
-      if (img.complete) {
-        adjustSize();
-      }
+      item.style.width = width + 'px';
+      item.style.left = column * (width + gap) + 'px';
+      item.style.top = heights[column] + 'px';
 
+      heights[column] += item.offsetHeight + gap;
     });
-  </script>
+
+    gallery.style.height =
+      Math.max(0, Math.max(...heights) - gap) + 'px';
+  }
+
+  gallery.querySelectorAll('img').forEach(img => {
+    img.loading = 'eager';
+    img.addEventListener('load', layoutMasonry);
+    img.addEventListener('error', layoutMasonry);
+  });
+
+  document.querySelectorAll('.category-filter input')
+    .forEach(input => {
+      input.addEventListener('change', layoutMasonry);
+    });
+
+  window.addEventListener('resize', layoutMasonry);
+  window.addEventListener('load', layoutMasonry);
+
+  layoutMasonry();
+</script>
 
   {% include site-footer.html %}
 
