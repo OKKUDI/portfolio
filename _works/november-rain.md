@@ -12,8 +12,8 @@ description: |
   세상을 노랗게 물들이는 11월의 낙엽비였기 때문이었습니다.
 
 cover: "/assets/2023/NR-thumb.mp4"
-images:
 youtube: "ppeMr9o7QdE"
+images:
   - "/assets/2023/NR-1.mp4"
   - "/assets/2023/NR-2.mp4"
   - "/assets/2023/NR-3.mp4"
