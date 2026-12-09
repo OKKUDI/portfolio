@@ -1,7 +1,7 @@
 ---
 title: "November Rain - 잔나비 [Animation Fan MV]"
 category: Animation
-image_layout: pair-first
+image_layout: pair-all
 description: |
   2023
   전공 수업 기말 프로젝트
