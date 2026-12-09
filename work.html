@@ -131,15 +131,17 @@ permalink: /work/
 }
 
     /* 작품 원본 비율 유지 */
-    .gallery img {
-      display: block;
-      width: 100%;
-      height: auto;
-      transition: opacity 0.2s;
+    .gallery img,
+    .gallery video {
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: opacity 0.2s;
     }
 
-    .gallery a:hover img {
-      opacity: 0.8;
+    .gallery a:hover img,
+    .gallery a:hover video {
+        opacity: 0.8;
     }
 
     /* Illustration만 보기 */
@@ -265,9 +267,20 @@ permalink: /work/
         <a href="{{ work.url | relative_url }}"
            data-category="{{ work.category | default: 'Illustration' | downcase | escape }}">
 
-          <img src="{{ work.cover | default: work.images.first | relative_url }}"
-               alt="{{ work.title | escape }}"
-               loading="lazy">
+          {% assign cover = work.cover | default: work.images.first %}
+          {% assign ext = cover | split: "." | last | downcase %}
+
+          {% if ext == "mp4" %}
+            <video src="{{ cover | relative_url }}"
+             aria-label="{{ work.title | escape }}"
+             autoplay loop muted playsinline
+             preload="metadata">
+            </video>
+          {% else %}
+            <img src="{{ cover | relative_url }}"
+                 alt="{{ work.title | escape }}"
+                 loading="lazy">
+          {% endif %}
 
         </a>
 
@@ -318,11 +331,17 @@ permalink: /work/
       Math.max(0, Math.max(...heights) - gap) + 'px';
   }
 
-  gallery.querySelectorAll('img').forEach(img => {
-    img.loading = 'eager';
-    img.addEventListener('load', layoutMasonry);
-    img.addEventListener('error', layoutMasonry);
-  });
+  gallery.querySelectorAll('img, video').forEach(media => {
+  if (media.tagName === 'IMG') {
+    media.loading = 'eager';
+    media.addEventListener('load', layoutMasonry);
+  } else {
+    media.addEventListener('loadedmetadata', layoutMasonry);
+    media.addEventListener('loadeddata', layoutMasonry);
+  }
+
+  media.addEventListener('error', layoutMasonry);
+});
 
   document.querySelectorAll('.category-filter input')
     .forEach(input => {
