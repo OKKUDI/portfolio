@@ -41,13 +41,13 @@
     .work-detail {
       max-width: 1000px;
       margin: auto;
-      padding: 60px 30px 90px;
+      padding: 40px 30px 90px;
       text-align: center;
     }
 
     /* 작품 제목 */
     .work-title {
-      margin: 0 0 24px;
+      margin: 0 0 18px;
       font-size: 28px;
       font-weight: normal;
       line-height: 1.5;
@@ -56,7 +56,7 @@
     /* 작품 설명 */
     .work-description {
       max-width: 600px;
-      margin: 0 auto 40px;
+      margin: 0 auto 30px;
       font-size: 15px;
       line-height: 1.9;
       color: #8a7882;
@@ -72,12 +72,31 @@
       gap: 30px;
     }
 
-    /* 작품 사진 크기 */
+    /* 화면 안에서 그림 전체를 보기 편한 크기 */
     .work-images img {
       display: block;
-      max-width: 800px;
-      width: 100%;
+      width: auto;
       height: auto;
+      max-width: min(100%, 800px);
+      max-height: min(60vh, 560px);
+      max-height: min(60svh, 560px);
+      object-fit: contain;
+    }
+
+    /* 선택한 작품의 첫 두 이미지 비교 배치 */
+    .work-image-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      justify-items: center;
+      gap: 24px;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    .work-image-pair img {
+      min-width: 0;
+      max-width: 100%;
     }
 
     /* 돌아가기 */
@@ -117,6 +136,11 @@
         gap: 20px;
       }
 
+      .work-image-pair {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
       .return-link {
         margin-top: 40px;
         font-size: 15px;
@@ -150,9 +174,20 @@
 
     <!-- 작품 사진 -->
     <div class="work-images">
-      {% for image in page.images %}
+      {% assign image_offset = 0 %}
+      {% if page.image_layout == "pair-first" and page.images.size > 1 %}
+        <div class="work-image-pair">
+          {% for image in page.images limit: 2 %}
+            <img src="{{ image | relative_url }}"
+                 alt="{{ page.title | escape }} — {{ forloop.index }}">
+          {% endfor %}
+        </div>
+        {% assign image_offset = 2 %}
+      {% endif %}
+
+      {% for image in page.images offset: image_offset %}
         <img src="{{ image | relative_url }}"
-             alt="{{ page.title | escape }} — {{ forloop.index }}">
+             alt="{{ page.title | escape }} — {{ forloop.index | plus: image_offset }}">
       {% endfor %}
     </div>
 
@@ -166,3 +201,4 @@
 
 </body>
 </html>
+
