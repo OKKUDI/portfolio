@@ -84,19 +84,22 @@
 
     /* 선택한 작품의 첫 두 이미지 비교 배치 */
     .work-image-pair {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: start;
-      justify-items: center;
-      gap: 24px;
-      width: 100%;
-      max-width: 800px;
-    }
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  justify-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1000px;
+}
 
-    .work-image-pair img {
-      min-width: 0;
-      max-width: 100%;
-    }
+.work-image-pair img {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+}
 
     /* 돌아가기 */
     .return-link {
