@@ -73,25 +73,24 @@
     }
 
     /* 화면 안에서 그림 전체를 보기 편한 크기 */
-    .work-images img {
+    .work-images img,
+    .work-images video {
       display: block;
-      max-width: 1000px;
+      max-width: min(100%, 1000px);
       max-height: 900px;
       width: auto;
       height: auto;
       object-fit: contain;
     }
-
     /* 선택한 작품의 첫 두 이미지 비교 배치 */
-    .work-image-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  justify-items: center;
-  gap: 24px;
-  width: 100%;
-  max-width: 1000px;
-}
+    .work-image-pair img,
+    .work-image-pair video {
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: none;
+    }
 
 .work-image-pair img {
   min-width: 0;
@@ -174,24 +173,43 @@
       <p class="work-description">{{ page.description | escape }}</p>
     {% endif %}
 
-    <!-- 작품 사진 -->
-    <div class="work-images">
-      {% assign image_offset = 0 %}
-      {% if page.image_layout == "pair-first" and page.images.size > 1 %}
-        <div class="work-image-pair">
-          {% for image in page.images limit: 2 %}
-            <img src="{{ image | relative_url }}"
-                 alt="{{ page.title | escape }} — {{ forloop.index }}">
-          {% endfor %}
-        </div>
-        {% assign image_offset = 2 %}
-      {% endif %}
+  
+    <!-- 작품 사진 및 영상 -->
+<div class="work-images">
+  {% assign image_offset = 0 %}
 
-      {% for image in page.images offset: image_offset %}
-        <img src="{{ image | relative_url }}"
-             alt="{{ page.title | escape }} — {{ forloop.index | plus: image_offset }}">
+  {% if page.image_layout == "pair-first" and page.images.size > 1 %}
+    <div class="work-image-pair">
+      {% for image in page.images limit: 2 %}
+        {% assign ext = image | split: "." | last | downcase %}
+
+        {% if ext == "mp4" %}
+          <video src="{{ image | relative_url }}"
+                 autoplay loop muted playsinline>
+          </video>
+        {% else %}
+          <img src="{{ image | relative_url }}"
+               alt="{{ page.title | escape }}">
+        {% endif %}
       {% endfor %}
     </div>
+
+    {% assign image_offset = 2 %}
+  {% endif %}
+
+  {% for image in page.images offset: image_offset %}
+    {% assign ext = image | split: "." | last | downcase %}
+
+    {% if ext == "mp4" %}
+      <video src="{{ image | relative_url }}"
+             autoplay loop muted playsinline>
+      </video>
+    {% else %}
+      <img src="{{ image | relative_url }}"
+           alt="{{ page.title | escape }}">
+    {% endif %}
+  {% endfor %}
+</div>
 
     <!-- 돌아가기 -->
     <a href="{{ '/work/' | relative_url }}"
