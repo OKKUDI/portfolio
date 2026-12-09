@@ -1,6 +1,6 @@
 ---
 title: "Flash!"
-category: Illustration, animation
+category: Illustration
 description: |
   2025
   
