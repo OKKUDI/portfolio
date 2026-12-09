@@ -13,7 +13,7 @@ description: |
 
 cover: "/assets/2023/NR-thumb.mp4"
 images:
-youtube: "https://youtu.be/ppeMr9o7QdE?si=d_Hy-NhWJL2B5fPp"
+youtube: "ppeMr9o7QdE"
   - "/assets/2023/NR-1.mp4"
   - "/assets/2023/NR-2.mp4"
   - "/assets/2023/NR-3.mp4"
