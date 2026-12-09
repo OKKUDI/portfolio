@@ -3,7 +3,6 @@ title: "행운의 우체부"
 category: Illustration
 description: |
   2024
-  
   서울과학기술대학교 어의문화예술상 대상 수상작
   
   행운을 배달하는 우체부!
