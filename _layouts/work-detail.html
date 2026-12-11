@@ -153,6 +153,45 @@
         transition: none;
       }
     }
+
+  /* 유튜브 영상 */
+.youtube-video {
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto 30px;
+}
+
+.youtube-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+    /* 모든 작품을 두 장씩 배치 */
+.work-images.pair-all {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.work-images.pair-all img,
+.work-images.pair-all video {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+/* 모바일에서는 한 장씩 */
+@media (max-width: 600px) {
+  .work-images.pair-all {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
   </style>
 </head>
 
@@ -173,26 +212,20 @@
       <p class="work-description">{{ page.description | escape }}</p>
     {% endif %}
 
-  
+
+    {% if page.youtube %}
+  <div class="youtube-video">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/{{ page.youtube | escape }}"
+      title="{{ page.title | escape }}"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+  </div>
+{% endif %}
     <!-- 작품 사진 및 영상 -->
-<div class="work-images">
-  {% assign image_offset = 0 %}
-
-  {% if page.image_layout == "pair-first" and page.images.size > 1 %}
-    <div class="work-image-pair">
-      {% for image in page.images limit: 2 %}
-        {% assign ext = image | split: "." | last | downcase %}
-
-        {% if ext == "mp4" %}
-          <video src="{{ image | relative_url }}"
-                 autoplay loop muted playsinline>
-          </video>
-        {% else %}
-          <img src="{{ image | relative_url }}"
-               alt="{{ page.title | escape }}">
-        {% endif %}
-      {% endfor %}
-    </div>
+<div class="work-images{% if page.image_layout == 'pair-all' %} pair-all{% endif %}">
 
     {% assign image_offset = 2 %}
   {% endif %}
