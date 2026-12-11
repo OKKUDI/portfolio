@@ -224,15 +224,31 @@
     </iframe>
   </div>
 {% endif %}
-    <!-- 작품 사진 및 영상 -->
+    
+<!-- 작품 사진 및 영상 -->
 <div class="work-images{% if page.image_layout == 'pair-all' %} pair-all{% endif %}">
 
+  {% assign image_offset = 0 %}
+
+  {% if page.image_layout == "pair-first" and page.images.size > 1 %}
+    <div class="work-image-pair">
+      {% for image in page.images limit: 2 %}
+        {% assign ext = image | split: "." | last | downcase %}
+        {% if ext == "mp4" %}
+          <video src="{{ image | relative_url }}"
+                 autoplay loop muted playsinline>
+          </video>
+        {% else %}
+          <img src="{{ image | relative_url }}"
+               alt="{{ page.title | escape }}">
+        {% endif %}
+      {% endfor %}
+    </div>
     {% assign image_offset = 2 %}
   {% endif %}
 
   {% for image in page.images offset: image_offset %}
     {% assign ext = image | split: "." | last | downcase %}
-
     {% if ext == "mp4" %}
       <video src="{{ image | relative_url }}"
              autoplay loop muted playsinline>
@@ -242,7 +258,10 @@
            alt="{{ page.title | escape }}">
     {% endif %}
   {% endfor %}
+
 </div>
+
+
 
     <!-- 돌아가기 -->
     <a href="{{ '/work/' | relative_url }}"
