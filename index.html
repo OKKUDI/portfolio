@@ -63,26 +63,30 @@
 
     /* 그림 속 TITLE 자리에 작가 이름 */
     .signature {
-      position: absolute;
-      left: 4%;
-      top: 77%;
-      width: 27%;
-      height: 18%;
-      padding-left: 6%;
-      background: white;
+  position: absolute;
+  left: 4%;
+  top: 72%;
+  width: 27%;
+  height: 18%;
+  background: transparent;
 
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .signature h1 {
-      margin: 0;
-      font-family: 'Gaegu', sans-serif;
-      font-size: 5.5cqw;
-      font-weight: 700;
-      letter-spacing: 0.05em;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
 }
+
+.signature h1 {
+  margin: 0;
+  font-family: 'Gaegu', sans-serif;
+  font-size: 5.5cqw;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+
 
   
 
@@ -124,12 +128,12 @@
     }
 
     .copyright {
-      margin: 8px 0 0;
-      font-family: sans-serif;
-      font-size: clamp(8px, 0.9cqw, 12px);
-      letter-spacing: 0.12em;
-      color: #9a8992;
-    }
+  margin: 4px 0 0;
+  font-family: sans-serif;
+  font-size: clamp(9px, 1.2cqw, 16px);
+  letter-spacing: 0.12em;
+  color: #9a8992;
+}
   </style>
 
   <link rel="stylesheet"
