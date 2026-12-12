@@ -19,7 +19,7 @@
       height: 100%;
       margin: 0;
       overflow: hidden;
-      background: white;
+      background: #fcf3f4;
     }
 
     body {
@@ -64,8 +64,8 @@
     /* 그림 속 TITLE 자리에 작가 이름 */
     .signature {
   position: absolute;
-  left: 15%;
-  top: 64%;
+  left: 13%;
+  top: 67%;
   width: 27%;
   height: 14%;
   background: transparent;
@@ -102,12 +102,17 @@
   transition: background 0.2s;
 }
 
-.hotspot:hover {
-  background: #dfb9c220;
+/* 마우스를 올렸을 때 강조 */
+.hotspot:hover,
+.hotspot:focus-visible {
+  background: rgba(210, 130, 160, 0.35);
 }
 
-.hotspot:focus-visible {
-  background: #dfb9c240;
+/* 새와 CONTACT 말풍선 동시 강조 */
+nav:has(.contact:hover) .contact-bird,
+nav:has(.contact-bird:hover) .contact,
+nav:has(.contact:focus-visible) .contact-bird {
+  background: rgba(210, 130, 160, 0.35);
 }
 
 /* WORK 종이 두 장 */
