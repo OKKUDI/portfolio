@@ -1,3 +1,4 @@
+
 ---
 ---
 <!DOCTYPE html>
@@ -5,180 +6,319 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ABOUT — 지민</title>
-
-  <style>
-    /* 그림을 4개의 세로 칸에 자연스럽게 쌓기 */
-.gallery {
-  display: block;
-  column-count: 4;
-  column-gap: 28px;
-}
-
-.gallery a {
-  display: block;
-  break-inside: avoid;
-  margin: 0 0 32px;
-}
-
-/* 가로 그림도 한 칸 안에 들어가도록 */
-.gallery .wide {
-  grid-column: auto;
-}
-
-/* 원래 그림 비율 유지 */
-.gallery img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* 크기와 여백에 작은 차이를 줘요 */
-.gallery a:nth-child(3n + 2) {
-  width: 88%;
-  margin-left: auto;
-}
-
-.gallery a:nth-child(3n) {
-  width: 94%;
-}
-
-/* 화면이 좁아지면 3열 → 2열 */
-@media (max-width: 1000px) {
-  .gallery {
-    column-count: 3;
-  }
-}
-
-@media (max-width: 600px) {
-  .gallery {
-    column-count: 2;
-    column-gap: 16px;
-  }
-
-  .gallery a {
-    margin-bottom: 20px;
-  }
-}
-
-    /* 페이지의 기본 색과 글꼴 */
-    body {
-      margin: 0;
-      background: #fffdfa;
-      color: #65535e;
-      font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    }
-
-    /* 내용이 들어가는 공간 */
-    main {
-      max-width: 1100px;
-      margin: auto;
-      padding: 40px 24px;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .back {
-      display: inline-block;
-      margin-bottom: 40px;
-      text-decoration: none;
-    }
-
-    h1 {
-      font-size: 36px;
-      font-weight: normal;
-      margin-bottom: 12px;
-    }
-
-    .intro {
-      margin-bottom: 40px;
-    }
-
-    /* 그림을 두 줄의 세로 칸에 배치 */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      align-items: start;
-    }
-
-    .gallery a {
-      display: block;
-    }
-
-    .gallery img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    /* 가로로 긴 첫 두 그림은 넓게 보여줘요 */
-    .wide {
-      grid-column: 1 / -1;
-    }
-
-    /* 휴대폰에서는 한 칸씩 보여줘요 */
-    @media (max-width: 600px) {
-      .gallery {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <title>ABOUT — OKKUDI</title>
 
   <link rel="stylesheet"
         href="{{ '/assets/header.css' | relative_url }}">
-  
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      margin: 0;
+      background: #FFFDFA;
+      color: #795f6d;
+      font-family: 'Quicksand', 'Apple SD Gothic Neo',
+                   'Malgun Gothic', sans-serif;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 65px 30px 90px;
+    }
+
+    /* 작가 소개 영역 */
+    .profile {
+      display: grid;
+      grid-template-columns: 1fr 0.8fr;
+      align-items: center;
+      gap: 60px;
+      margin-bottom: 70px;
+    }
+
+    /* 왼쪽 소개글 */
+    .profile-text {
+      text-align: left;
+    }
+
+    .profile-text h1 {
+      font-family: 'Gaegu', cursive;
+      font-size: 42px;
+      font-weight: 700;
+      margin: 0 0 22px;
+    }
+
+    .profile-text p {
+      font-size: 16px;
+      line-height: 2;
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    /* 오른쪽 폴라로이드 사진 */
+    .polaroid {
+      width: 100%;
+      max-width: 280px;
+      margin: auto;
+      padding: 12px 12px 8px;
+      background: white;
+      border: 1px solid #E8DFDA;
+      box-shadow: 3px 5px 12px #795f6d15;
+      transform: rotate(5deg);
+    }
+
+    .polaroid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    .polaroid figcaption {
+      font-family: 'Gaegu', cursive;
+      font-size: 22px;
+      text-align: center;
+      padding: 8px 0 2px;
+    }
+
+    /* 학위 및 언어 */
+    .information {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .information h2,
+    .career h2 {
+      font-size: 25px;
+      font-weight: normal;
+      margin: 0 0 22px;
+    }
+
+    .information p {
+      font-size: 15px;
+      line-height: 1.9;
+      margin: 5px 0;
+    }
+
+    /* 리본 구분선 */
+    .ribbon-divider {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 50px auto;
+      max-width: 650px;
+    }
+
+    .ribbon-divider::before,
+    .ribbon-divider::after {
+      content: "";
+      flex: 1;
+      border-top: 1px dashed #D9BFC9;
+    }
+
+    .ribbon-divider svg {
+      width: 30px;
+      height: 25px;
+      flex-shrink: 0;
+    }
+
+    /* 커리어 */
+    .career {
+      text-align: center;
+    }
+
+    .career-year {
+      margin: 35px 0;
+    }
+
+    .career-year h3 {
+      color: #B18B9C;
+      font-size: 21px;
+      font-weight: 500;
+      margin: 0 0 12px;
+    }
+
+    .career-year p {
+      font-size: 15px;
+      line-height: 1.9;
+      margin: 4px 0;
+      word-break: keep-all;
+    }
+
+    /* 모바일 */
+    @media (max-width: 600px) {
+      main {
+        padding: 40px 24px 60px;
+      }
+
+      .profile {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        margin-bottom: 50px;
+      }
+
+      .profile-text {
+        text-align: center;
+      }
+
+      .profile-text h1 {
+        font-size: 36px;
+      }
+
+      .profile-text p {
+        font-size: 15px;
+      }
+
+      .polaroid {
+        max-width: 210px;
+      }
+
+      .information {
+        gap: 20px;
+      }
+
+      .information h2,
+      .career h2 {
+        font-size: 21px;
+      }
+
+      .information p,
+      .career-year p {
+        font-size: 13px;
+      }
+    }
+    /* 영문 소제목 손글씨 폰트 */
+.information h2,
+.career h2 {
+  font-family: 'Gaegu', cursive;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+/* 커리어 연도 손글씨 폰트 */
+.career-year h3 {
+  font-family: 'Gaegu', cursive;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* 모바일 글씨 크기 */
+@media (max-width: 600px) {
+  .information h2,
+  .career h2 {
+    font-size: 25px;
+  }
+
+  .career-year h3 {
+    font-size: 23px;
+  }
+}
+  </style>
 </head>
 
 <body>
-  
-{% include site-header.html %}
+
+  {% include site-header.html %}
 
   <main>
-  
 
-  <div style="
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 45px;
-    margin-top: 45px;
-  ">
+    <!-- 작가 소개 -->
+    <section class="profile">
 
-    <!-- 소개 옆에 보여줄 그림 -->
-    <img
-      src="assets/work-3.jpg"
-      alt="꽃을 안은 소녀 일러스트"
-      style="
-        width: 100%;
-        max-width: 340px;
-        height: auto;
-      "
-    >
+      <div class="profile-text">
+        <h1>Hello!</h1>
 
-    <!-- 원하는 소개 문장으로 수정해도 돼요 -->
-    <div style="
-      flex: 1 1 250px;
-      font-size: 17px;
-      line-height: 2.2;
-    ">
-      <p>
-        소중한 감정과 따뜻한 이야기를 그리는<br>
-        일러스트레이터 지민입니다.
-      </p>
+        <p>
+          안녕하세요! 오꾸디입니다.<br>
+          소중한 감정과 따뜻한 이야기를 그림으로 그립니다.
+        </p>
+      </div>
 
-      <p>
-        저의 그림들을 이곳에 모았습니다.<br>
-        천천히 둘러봐 주세요.
-      </p>
+      <!-- 작가 사진 -->
+      <figure class="polaroid">
+        <img src="{{ '/assets/profile.jpg' | relative_url }}"
+             alt="오꾸디 작가 사진">
+        <figcaption>It's me !</figcaption>
+      </figure>
+
+    </section>
+
+    <!-- 학위 및 언어 -->
+    <section class="information">
+
+      <div>
+        <h2>Education</h2>
+
+        <p>대학교 이름</p>
+        <p>전공 및 학위</p>
+        <p>졸업 연도</p>
+      </div>
+
+      <div>
+        <h2>Languages</h2>
+
+        <p>Korean — Native</p>
+        <p>English — Level</p>
+      </div>
+
+    </section>
+
+    <!-- 리본 구분선 -->
+    <div class="ribbon-divider" aria-hidden="true">
+      <svg viewBox="0 0 40 30">
+        <path
+          d="M20 13
+             C0 -3 0 29 20 13
+             C40 -3 40 29 20 13"
+          fill="#EBD1D8"
+          stroke="#C7A0AE"
+          stroke-width="1.2"/>
+        <path
+          d="M20 14 L14 28 M20 14 L27 28"
+          fill="none"
+          stroke="#C7A0AE"
+          stroke-width="1.2"/>
+        <circle cx="20" cy="13" r="3"
+                fill="#C7A0AE"/>
+      </svg>
     </div>
 
-  </div>
+    <!-- 작가 약력 -->
+    <section class="career">
+
+      <h2>Career</h2>
+
+      <div class="career-year">
+        <h3>2026</h3>
+        <p>이력 입력</p>
+        <p>이력 입력</p>
+      </div>
+
+      <div class="career-year">
+        <h3>2025</h3>
+        <p>이력 입력</p>
+      </div>
+
+      <div class="career-year">
+        <h3>2024</h3>
+        <p>이력 입력</p>
+      </div>
+
+    </section>
+
   </main>
 
   {% include site-footer.html %}
-  
+
 </body>
 </html>
