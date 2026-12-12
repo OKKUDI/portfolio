@@ -472,6 +472,45 @@ main {
     padding-top: 45px;
   }
 }
+
+    /* 학위 및 언어 영역 */
+.information {
+  --ribbon-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M20 13 C0 -3 0 29 20 13 C40 -3 40 29 20 13' fill='%23EBD1D8' stroke='%23C7A0AE' stroke-width='1.2'/%3E%3Cpath d='M20 14 L14 28 M20 14 L27 28' fill='none' stroke='%23C7A0AE' stroke-width='1.2'/%3E%3Ccircle cx='20' cy='13' r='3' fill='%23C7A0AE'/%3E%3C/svg%3E");
+
+  background-image:
+    var(--ribbon-image),
+    var(--ribbon-image),
+    var(--ribbon-image);
+
+  background-repeat: no-repeat;
+
+  background-size:
+    30px 25px,
+    30px 25px,
+    30px 25px;
+
+  background-position:
+    left 0px center,
+    center center,
+    right 0px center;
+
+  padding-left: 45px;
+  padding-right: 45px;
+}
+
+/* 휴대폰 화면 */
+@media (max-width: 600px) {
+  .information {
+    background-size:
+      18px 15px,
+      18px 15px,
+      18px 15px;
+
+    padding-left: 20px;
+    padding-right: 20px;
+    column-gap: 22px;
+  }
+}
   </style>
 </head>
 
