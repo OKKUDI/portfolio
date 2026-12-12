@@ -339,6 +339,93 @@ main {
   }
 
 }
+
+    /* 전체 콘텐츠 너비 */
+main {
+  max-width: 950px;
+}
+
+/* 작가 소개 영역 */
+.profile {
+  max-width: 790px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 40px;
+}
+
+/* 작가 소개 좌측 정렬 */
+.profile-text {
+  text-align: left;
+  max-width: 330px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 8px 35px;
+}
+
+/* 폴라로이드 겹침 유지 */
+.polaroid {
+  transform: translateY(70px) rotate(3deg);
+}
+
+/* 은은한 핑크색 직사각형 */
+.information {
+  background-color: #F8EFF1;
+  padding: 60px 35px;
+  margin-bottom: 40px;
+  border-radius: 0;
+}
+
+/* 기존 구름 배경 숨기기 */
+.cloud-background,
+.information::before {
+  display: none;
+}
+
+/* 배경과 구분선 너비 통일 */
+.ribbon-divider {
+  width: 100%;
+  max-width: none;
+  margin: 40px auto;
+}
+
+/* 커리어 연도별 여백 */
+.career-year {
+  margin: 48px 0;
+}
+
+.career-year h3 {
+  margin-bottom: 12px;
+}
+
+/* 모바일 화면 */
+@media (max-width: 600px) {
+
+  .profile {
+    margin-bottom: 25px;
+  }
+
+  .profile-text {
+    max-width: 340px;
+    padding: 0 5px 15px;
+  }
+
+  .polaroid {
+    transform: translateY(49px) rotate(3deg);
+  }
+
+  .information {
+    padding: 50px 15px;
+  }
+
+  .ribbon-divider {
+    margin: 30px auto;
+  }
+
+  .career-year {
+    margin: 40px 0;
+  }
+
+}
   </style>
 </head>
 
