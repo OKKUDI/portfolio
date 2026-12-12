@@ -104,8 +104,11 @@
 
 /* 마우스를 올렸을 때 강조 */
 .hotspot:hover,
-.hotspot:focus-visible {
-  background: rgba(210, 130, 160, 0.35);
+.hotspot:focus-visible,
+nav:has(.contact:hover) .contact-bird,
+nav:has(.contact-bird:hover) .contact,
+nav:has(.contact:focus-visible) .contact-bird {
+  background: rgba(255, 255, 255, 0.25);
 }
 
 /* 새와 CONTACT 말풍선 동시 강조 */
