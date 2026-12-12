@@ -90,41 +90,122 @@
   
 
     /* 그림 위에 놓는 투명한 링크 */
-    .hotspot {
-      position: absolute;
-      display: block;
-      border-radius: 15px;
-    }
+.hotspot {
+  position: absolute;
+  display: block;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
 
-    .hotspot:hover {
-      background: #dfb9c220;
-    }
+.hotspot:hover {
+  background: #dfb9c220;
+}
 
-    .hotspot:focus-visible {
-      outline: 2px solid #947d88;
-      outline-offset: -2px;
-    }
+.hotspot:focus-visible {
+  background: #dfb9c240;
+}
 
-    .work {
-      left: 10%;
-      top: 7%;
-      width: 30%;
-      height: 66%;
-    }
+/* WORK 종이 두 장 */
+.work {
+  clip-path: polygon(
+    22.5% 10.3%,
+    38.6% 10%,
+    38.7% 37.9%,
+    31.2% 37.9%,
+    31% 55.2%,
+    19% 55.2%,
+    18.7% 28.7%,
+    22.5% 28.7%
+  );
+}
 
-    .about {
-      left: 45%;
-      top: 38%;
-      width: 22%;
-      height: 46%;
-    }
+/* ABOUT 캐릭터만 */
+.about {
+  clip-path: polygon(
+    56% 39.3%,
+    58.5% 39.3%,
+    60% 40.5%,
+    62% 41%,
+    63.5% 44%,
+    64% 48%,
+    63.8% 54%,
+    62.5% 58%,
+    60.5% 59%,
+    57.5% 58.5%,
+    57.3% 60%,
+    60% 61%,
+    62% 63%,
+    63.5% 67%,
+    64.5% 73%,
+    64.5% 76%,
+    62.5% 77.5%,
+    61% 79%,
+    59% 77.5%,
+    59% 74.5%,
+    54% 74.5%,
+    54.5% 77%,
+    52% 79%,
+    51% 77.5%,
+    48.5% 77.5%,
+    47% 74%,
+    47.3% 70%,
+    49% 65%,
+    51% 62%,
+    54% 60%,
+    54.5% 58%,
+    52% 56%,
+    50% 55.5%,
+    50.5% 54%,
+    49.7% 51%,
+    50% 47%,
+    52% 43%,
+    54% 41%
+  );
+}
 
-    .contact {
-      left: 71%;
-      top: 13%;
-      width: 22%;
-      height: 36%;
-    }
+/* CONTACT 말풍선 */
+.contact {
+  clip-path: polygon(
+    75.7% 18.8%,
+    76.3% 16%,
+    78.3% 14.3%,
+    81.5% 13.2%,
+    85.5% 13.3%,
+    88.5% 14.8%,
+    90.3% 18%,
+    90% 21.5%,
+    88% 23.5%,
+    83.5% 24.2%,
+    80.5% 28.5%,
+    82% 24.2%,
+    78% 23.8%,
+    76% 21.8%
+  );
+}
+
+/* CONTACT 새 */
+.contact-bird {
+  clip-path: polygon(
+    72.5% 37.5%,
+    73.5% 33%,
+    76% 31.7%,
+    80% 31.6%,
+    84% 33.5%,
+    91.5% 26.2%,
+    92.5% 28%,
+    85% 35%,
+    85% 38%,
+    82.5% 42%,
+    80% 45.8%,
+    77% 43.8%,
+    74% 41%
+  );
+}
 
     .copyright {
   margin: 4px 0 0;
@@ -156,25 +237,29 @@
       </div>
 
       <nav aria-label="그림 속 메뉴">
-        <a
-          class="hotspot work"
-          href="work/"
-          aria-label="일러스트 작품 모음">
-        </a>
 
-        <a
-          class="hotspot about"
-          href="about.html"
-          aria-label="작가 소개">
-        </a>
+  <a class="hotspot work"
+     href="work/"
+     aria-label="일러스트 작품 모음">
+  </a>
 
-        <a
-          class="hotspot contact"
-          href="contact.html"
-          aria-label="연락처와 SNS">
-        </a>
+  <a class="hotspot about"
+     href="about.html"
+     aria-label="작가 소개">
+  </a>
 
-      </nav>
+  <a class="hotspot contact"
+     href="contact.html"
+     aria-label="연락처와 SNS">
+  </a>
+
+  <a class="hotspot contact-bird"
+     href="contact.html"
+     aria-label="연락처와 SNS"
+     tabindex="-1">
+  </a>
+
+</nav>
     </div>
 
   </main>
