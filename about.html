@@ -283,6 +283,62 @@
   }
 
 }
+
+    /* 전체 콘텐츠 가로 너비 확대 */
+main {
+  max-width: 950px;
+}
+
+/* 소개 영역은 기존 너비 유지 */
+.profile {
+  max-width: 790px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 학위 및 언어 직사각형 배경 */
+.information {
+  background-color: #F3E6E9;
+  padding: 60px 35px;
+  margin-bottom: 40px;
+  border-radius: 0;
+}
+
+/* 기존 구름 모양 숨기기 */
+.cloud-background,
+.information::before {
+  display: none;
+}
+
+/* 구분선을 핑크 배경과 동일한 너비로 */
+.ribbon-divider {
+  width: 100%;
+  max-width: none;
+  margin: 40px auto;
+}
+
+/* 커리어 연도별 여백 유지 */
+.career-year {
+  margin: 48px 0;
+}
+
+/* 모바일 화면 */
+@media (max-width: 600px) {
+
+  .information {
+    padding: 50px 15px;
+  }
+
+  .ribbon-divider {
+    width: 100%;
+    margin: 30px auto;
+  }
+
+  .career-year {
+    margin: 40px 0;
+  }
+
+}
   </style>
 </head>
 
