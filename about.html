@@ -28,49 +28,57 @@
     }
 
     main {
-      max-width: 900px;
+      max-width: 850px;
       margin: auto;
-      padding: 65px 30px 90px;
+      padding: 55px 30px 80px;
     }
 
-    /* 작가 소개 영역 */
+    /* 작가 소개 */
     .profile {
       display: grid;
-      grid-template-columns: 1fr 0.8fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: center;
-      gap: 60px;
-      margin-bottom: 70px;
+      gap: 30px;
+      padding: 0 35px;
+      position: relative;
+      z-index: 2;
     }
 
-    /* 왼쪽 소개글 */
     .profile-text {
-      text-align: left;
+      text-align: center;
+      padding: 0 8px 35px;
     }
 
     .profile-text h1 {
       font-family: 'Gaegu', cursive;
-      font-size: 42px;
+      font-size: 44px;
       font-weight: 700;
-      margin: 0 0 22px;
+      margin: 0 0 18px;
     }
 
     .profile-text p {
-      font-size: 16px;
-      line-height: 2;
-      margin: 0;
+      font-size: 15px;
+      line-height: 1.95;
+      margin: 0 0 16px;
       word-break: keep-all;
     }
 
-    /* 오른쪽 폴라로이드 사진 */
+    .profile-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 폴라로이드 사진 */
     .polaroid {
       width: 100%;
-      max-width: 280px;
-      margin: auto;
-      padding: 12px 12px 8px;
+      max-width: 250px;
+      margin: 0 auto;
+      padding: 10px 10px 14px;
       background: white;
       border: 1px solid #E8DFDA;
       box-shadow: 3px 5px 12px #795f6d15;
-      transform: rotate(5deg);
+      transform: translateY(30px) rotate(3deg);
+      position: relative;
+      z-index: 3;
     }
 
     .polaroid img {
@@ -80,33 +88,46 @@
       object-fit: cover;
     }
 
-    .polaroid figcaption {
-      font-family: 'Gaegu', cursive;
-      font-size: 22px;
-      text-align: center;
-      padding: 8px 0 2px;
-    }
-
     /* 학위 및 언어 */
     .information {
+      --cloud-color: #EDF0E6;
+
+      position: relative;
+      isolation: isolate;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+      padding: 65px 35px 40px;
+      margin: 0 0 30px;
       text-align: center;
-      margin-bottom: 50px;
     }
 
+    /* 일정한 반원으로 구성한 구름 배경 */
+    .cloud-background {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      color: var(--cloud-color);
+      overflow: visible;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* 공통 소제목 */
     .information h2,
     .career h2 {
-      font-size: 25px;
-      font-weight: normal;
-      margin: 0 0 22px;
+      font-family: 'Gaegu', cursive;
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 0 14px;
     }
 
     .information p {
       font-size: 15px;
       line-height: 1.9;
-      margin: 5px 0;
+      margin: 4px 0;
+      word-break: keep-all;
     }
 
     /* 리본 구분선 */
@@ -114,8 +135,8 @@
       display: flex;
       align-items: center;
       gap: 15px;
-      margin: 50px auto;
-      max-width: 650px;
+      margin: 35px auto 30px;
+      max-width: 570px;
     }
 
     .ribbon-divider::before,
@@ -134,17 +155,19 @@
     /* 커리어 */
     .career {
       text-align: center;
+      padding-top: 8px;
     }
 
     .career-year {
-      margin: 35px 0;
+      margin: 26px 0;
     }
 
     .career-year h3 {
-      color: #B18B9C;
-      font-size: 21px;
-      font-weight: 500;
-      margin: 0 0 12px;
+      font-family: 'Gaegu', cursive;
+      color: #A47E90;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 8px;
     }
 
     .career-year p {
@@ -154,20 +177,20 @@
       word-break: keep-all;
     }
 
-    /* 모바일 */
+    /* 휴대폰 화면 */
     @media (max-width: 600px) {
       main {
-        padding: 40px 24px 60px;
+        padding: 40px 22px 60px;
       }
 
       .profile {
         grid-template-columns: 1fr;
-        gap: 35px;
-        margin-bottom: 50px;
+        gap: 10px;
+        padding: 0 15px;
       }
 
       .profile-text {
-        text-align: center;
+        padding: 0;
       }
 
       .profile-text h1 {
@@ -175,53 +198,38 @@
       }
 
       .profile-text p {
-        font-size: 15px;
+        font-size: 14px;
+        line-height: 1.9;
       }
 
       .polaroid {
-        max-width: 210px;
+        max-width: 195px;
+        transform: translateY(24px) rotate(3deg);
       }
 
       .information {
-        gap: 20px;
+        gap: 12px;
+        padding: 55px 15px 35px;
       }
 
       .information h2,
       .career h2 {
-        font-size: 21px;
+        font-size: 26px;
       }
 
       .information p,
       .career-year p {
         font-size: 13px;
       }
+
+      .career-year h3 {
+        font-size: 22px;
+      }
+
+      .ribbon-divider {
+        margin: 25px auto;
+      }
     }
-    /* 영문 소제목 손글씨 폰트 */
-.information h2,
-.career h2 {
-  font-family: 'Gaegu', cursive;
-  font-size: 30px;
-  font-weight: 700;
-}
-
-/* 커리어 연도 손글씨 폰트 */
-.career-year h3 {
-  font-family: 'Gaegu', cursive;
-  font-size: 26px;
-  font-weight: 700;
-}
-
-/* 모바일 글씨 크기 */
-@media (max-width: 600px) {
-  .information h2,
-  .career h2 {
-    font-size: 25px;
-  }
-
-  .career-year h3 {
-    font-size: 23px;
-  }
-}
   </style>
 </head>
 
@@ -235,19 +243,30 @@
     <section class="profile">
 
       <div class="profile-text">
+
         <h1>Hello!</h1>
 
         <p>
           안녕하세요! 오꾸디입니다.<br>
           소중한 감정과 따뜻한 이야기를 그림으로 그립니다.
         </p>
+
+        <p>
+          좋아하는 것들과 오래 기억하고 싶은 순간들을 모아
+          저만의 작은 세계를 만들어 갑니다.
+        </p>
+
+        <p>
+          이 작은 그림 작업실에서 잠시 쉬어 가며,
+          마음속 소중한 이야기들을 함께 나눌 수 있기를 바랍니다.
+        </p>
+
       </div>
 
       <!-- 작가 사진 -->
       <figure class="polaroid">
         <img src="{{ '/assets/profile.jpg' | relative_url }}"
              alt="오꾸디 작가 사진">
-        
       </figure>
 
     </section>
@@ -255,9 +274,12 @@
     <!-- 학위 및 언어 -->
     <section class="information">
 
+      <svg class="cloud-background"
+           aria-hidden="true">
+      </svg>
+
       <div>
         <h2>Education</h2>
-
         <p>대학교 이름</p>
         <p>전공 및 학위</p>
         <p>졸업 연도</p>
@@ -265,7 +287,6 @@
 
       <div>
         <h2>Languages</h2>
-
         <p>한국어</p>
         <p>English</p>
         <p>日本語</p>
@@ -319,6 +340,112 @@
   </main>
 
   {% include site-footer.html %}
+
+  <!-- 균일한 구름 테두리 자동 생성 -->
+  <script>
+    const information =
+      document.querySelector('.information');
+
+    const cloud =
+      document.querySelector('.cloud-background');
+
+    const ns = 'http://www.w3.org/2000/svg';
+
+    function drawCloud() {
+
+      const width = information.clientWidth;
+      const height = information.clientHeight;
+
+      // 모든 굴곡의 반지름
+      const radius = 12;
+      const diameter = radius * 2;
+
+      cloud.setAttribute(
+        'viewBox',
+        `0 0 ${width} ${height}`
+      );
+
+      cloud.replaceChildren();
+
+      function addShape(tag, attributes) {
+        const shape = document.createElementNS(ns, tag);
+
+        Object.entries(attributes).forEach(([key, value]) => {
+          shape.setAttribute(key, value);
+        });
+
+        shape.setAttribute('fill', 'currentColor');
+        cloud.appendChild(shape);
+      }
+
+      // 가로와 세로의 굴곡 개수
+      const columns = Math.max(
+        1, Math.floor(width / diameter)
+      );
+
+      const rows = Math.max(
+        1, Math.floor(height / diameter)
+      );
+
+      const innerWidth = columns * diameter;
+      const innerHeight = rows * diameter;
+
+      const x = (width - innerWidth) / 2;
+      const y = (height - innerHeight) / 2;
+
+      // 직사각형 중심부
+      addShape('rect', {
+        x: x,
+        y: y,
+        width: innerWidth,
+        height: innerHeight
+      });
+
+      // 위쪽과 아래쪽
+      for (let i = 0; i < columns; i++) {
+
+        const cx = x + radius + i * diameter;
+
+        addShape('circle', {
+          cx: cx,
+          cy: y,
+          r: radius
+        });
+
+        addShape('circle', {
+          cx: cx,
+          cy: y + innerHeight,
+          r: radius
+        });
+      }
+
+      // 왼쪽과 오른쪽
+      for (let i = 0; i < rows; i++) {
+
+        const cy = y + radius + i * diameter;
+
+        addShape('circle', {
+          cx: x,
+          cy: cy,
+          r: radius
+        });
+
+        addShape('circle', {
+          cx: x + innerWidth,
+          cy: cy,
+          r: radius
+        });
+      }
+    }
+
+    drawCloud();
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(drawCloud).observe(information);
+    } else {
+      window.addEventListener('resize', drawCloud);
+    }
+  </script>
 
 </body>
 </html>
