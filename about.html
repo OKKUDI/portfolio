@@ -437,6 +437,41 @@ main {
     padding: 65px 15px;
   }
 }
+
+    /* 핑크 배경을 화면 전체 너비로 확장 */
+.information {
+  position: relative;
+  background-color: #F8EFF1;
+
+  /* 배경만 좌우로 확장 */
+  box-shadow: 0 0 0 100vmax #F8EFF1;
+  clip-path: inset(0 -100vmax);
+
+  /* 넉넉한 위아래 여백 */
+  padding: 120px 35px;
+  margin-bottom: 0;
+}
+
+/* 기존 리본 구분선 숨기기 */
+.ribbon-divider {
+  display: none;
+}
+
+/* 커리어 상단 여백 */
+.career {
+  padding-top: 65px;
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+  .information {
+    padding: 80px 15px;
+  }
+
+  .career {
+    padding-top: 45px;
+  }
+}
   </style>
 </head>
 
