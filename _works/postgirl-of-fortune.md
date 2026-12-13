@@ -18,7 +18,7 @@ description: |
   그는 미소를 머금으며 당신의 행운을 빌어줄테지요.
   분명 좋은 일이 일어날 거예요.
 
-cover: "/assets/2024/a-little-lamb-thumb.png"
+cover: "/assets/2024/postgirl-of-fortune-thumb.png"
 images:
   - "/assets/2024/postgirl-of-fortune.png"
 work_date: "2024-10-26"
