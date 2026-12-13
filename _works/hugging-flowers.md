@@ -9,7 +9,7 @@ description: |
   배경과 인물에 단 두 가지의 색만 쓰였으나,
   선 색은 알록달록해서 은은하고 오묘한 느낌을 줍니다.
 
-cover: "/assets/2024/a-little-lamb-thumb.png"
+cover: "/assets/2024/work-3-thumb.jpg"
 images:
   - /assets/2024/work-3.jpg
 work_date: "2024-04-04"
