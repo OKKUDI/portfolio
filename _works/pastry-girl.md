@@ -10,6 +10,7 @@ description: |
   치마는 몽블랑 페스츄리로 만들어졌습니다.
   이 그림에는 보이지 않지만, 신발은 뺑 오 쇼콜라로 디자인했습니다.
 
+cover: "/assets/2024/a-little-lamb-thumb.png"
 images:
   - /assets/2024/work-4.jpg
   - /assets/2024/pastrygirl-design.png
