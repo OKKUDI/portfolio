@@ -11,6 +11,7 @@ description: |
   용기를 내어 한 발짝 나아가, 그 문을 두드려 보세요.
   어쩌면 그곳에서도 당신을 기다리고 있을지 몰라요.
 
+cover: "/assets/2024/a-little-lamb-thumb.png"
 images:
   - "/assets/2024/that-place.png"
 work_date: "2024-03-02"
