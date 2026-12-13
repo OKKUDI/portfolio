@@ -4,7 +4,7 @@ category: Illustration
 description: |
   2024
 
-cover: "/assets/2024/fluttering-heart.jpeg"
+cover: "/assets/2024/fluttering-heart-thumb.jpeg"
 images:
   - "/assets/2024/fluttering-heart.jpeg"
   - "/assets/2024/fluttering-heart.png"
