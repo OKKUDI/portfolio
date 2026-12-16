@@ -7,6 +7,7 @@ description: |
 
   2024년 전공 수업 과제로 작업하였던
   '여기는 안경 낙서장'을 다시 그려 보았습니다.
+  자, 오늘은 어떤 세상으로 골라 써볼까요?
 
 
 cover: "/assets/2026/picking-world-thumb.jpeg"
