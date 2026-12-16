@@ -139,6 +139,10 @@ body .copyright {
     row-gap: 16px;
     min-height: 0;
   }
+  .site-role {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   body .site-name {
     position: static;
     transform: none;
