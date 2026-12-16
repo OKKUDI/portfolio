@@ -23,9 +23,20 @@
     .book-preview h2::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 4.5px; background: #EAD09A; opacity: .55; border-radius: 50% 25% 45% 20%; }
     .book-reader { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: 22px; }
     .book-stage { min-width: 0; position: relative; perspective: 1400px; isolation: isolate; }
-    .book-flip { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; backface-visibility: hidden; }
-    .book-flip img { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .book-flip::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 50%, #795f6d35); opacity: .6; }
+    .book-flip-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; perspective: 1400px; }
+    .book-half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
+    .book-half.left { left: 0; }
+    .book-half.right { right: 0; }
+    .book-half img { position: absolute; top: 0; width: 200%; max-width: none; height: 100%; object-fit: fill; }
+    .book-half.left img { left: 0; }
+    .book-half.right img { right: 0; }
+    .book-leaf { position: absolute; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d; z-index: 1; }
+    .book-leaf.forward { left: 50%; transform-origin: left center; }
+    .book-leaf.backward { left: 0; transform-origin: right center; }
+    .book-face { position: absolute; inset: 0; backface-visibility: hidden; }
+    .book-face.back { transform: rotateY(180deg); }
+    .book-face .book-half { width: 100%; }
+    .book-face::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#795f6d22,transparent 22%,transparent 78%,#795f6d18); pointer-events: none; }
     .book-reader[aria-busy="true"] .book-arrow { opacity: .4; }
     .book-slide { margin: 0; }
     .book-slide[hidden] { display: none; }
@@ -35,7 +46,15 @@
     .book-arrow:hover:not(:disabled) { color: #D63876; }
     .book-arrow:disabled { opacity: .25; }
     .book-arrow:focus-visible, .book-return:focus-visible { outline: 2px solid #947d88; outline-offset: 4px; }
-    .book-counter { font-size: 14px; margin: 24px 0 0; }
+    .book-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; margin: 18px auto 0; }
+    .book-dot { width: 26px; height: 30px; display: grid; place-items: center; border: 0; padding: 0; background: transparent; color: #D7BFC8; }
+    .book-dot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; transition: transform .18s, color .18s; }
+    .book-dot[aria-current="true"] { color: #D63876; }
+    .book-dot[aria-current="true"]::before { transform: scale(1.3); }
+    .book-dot:hover { color: #D63876; }
+    .book-dot:focus-visible { outline: 2px solid #947d88; border-radius: 8px; }
+    .book-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
     .book-return { display: table; margin: 0 auto 80px; padding-bottom: 6px; color: #795f6d; text-decoration: none; border-bottom: 1px solid #d9cbd2; font-size: 17px; }
     @media(max-width: 700px) {
       .book-hero { margin-top: 40px; padding: 42px 24px; }
@@ -84,7 +103,12 @@
         </div>
         <button type="button" class="book-arrow" id="book-next" aria-label="다음 내지"{% if page.images.size == 1 %} disabled{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
-      <p class="book-counter" id="book-counter" aria-live="polite">1 / {{ page.images.size }}</p>
+      <div class="book-dots" id="book-dots" role="group" aria-label="내지 선택">
+        {% for image in page.images %}
+        <button type="button" class="book-dot" aria-label="내지 {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+        {% endfor %}
+      </div>
+      <p class="book-status" id="book-counter" aria-live="polite">내지 1 / {{ page.images.size }}</p>
     </section>
     {% endif %}
     <a class="book-return" href="{{ '/work/' | relative_url }}">Return to work</a>
@@ -97,6 +121,7 @@
       const prev = document.getElementById('book-prev');
       const next = document.getElementById('book-next');
       const counter = document.getElementById('book-counter');
+      const dots = Array.from(document.querySelectorAll(".book-dot"));
       let index = 0, busy = false;
       const stage = reader.querySelector(".book-stage");
       const images = slides.map(s => s.querySelector("img"));
@@ -120,26 +145,45 @@
         try {
           await ready(i);
           const forward = i > index;
+          let leaf, stationary;
           if (!reduced.matches && stage.animate) {
             flip = document.createElement("div");
-            flip.className = "book-flip";
+            flip.className = "book-flip-layer";
             flip.setAttribute("aria-hidden","true");
-            flip.style.transformOrigin = forward ? "left center" : "right center";
-            const old = images[index].cloneNode();
-            old.removeAttribute("id"); old.alt = "";
-            flip.append(old); stage.append(flip);
+            function half(img, side) {
+              const el = document.createElement("div");
+              el.className = "book-half " + side;
+              const copy = img.cloneNode();
+              copy.alt = ""; copy.loading = "eager";
+              el.append(copy); return el;
+            }
+            stationary = half(images[index], forward ? "left" : "right");
+            leaf = document.createElement("div");
+            leaf.className = "book-leaf " + (forward ? "forward" : "backward");
+            const front = document.createElement("div");
+            front.className = "book-face";
+            front.append(half(images[index], forward ? "right" : "left"));
+            const back = document.createElement("div");
+            back.className = "book-face back";
+            back.append(half(images[i], forward ? "left" : "right"));
+            leaf.append(front,back); flip.append(stationary,leaf); stage.append(flip);
           }
           index = i;
           slides.forEach((slide,n) => { slide.hidden = n !== index; });
-          counter.textContent = (index + 1) + ' / ' + slides.length;
+          counter.textContent = '내지 ' + (index + 1) + ' / ' + slides.length;
+          dots.forEach((dot,n) => { if(n===index) dot.setAttribute("aria-current","true"); else dot.removeAttribute("aria-current"); });
           preload();
-          if (flip) {
+          if (leaf) {
             const sign = forward ? -1 : 1;
-            await flip.animate([
-              {transform:"rotateY(0deg)",filter:"brightness(1)",opacity:1},
-              {transform:"rotateY("+(sign*65)+"deg)",filter:"brightness(.9)",opacity:1,offset:.65},
-              {transform:"rotateY("+(sign*92)+"deg)",filter:"brightness(.85)",opacity:0}
-            ],{duration:520,easing:"ease-in-out",fill:"forwards"}).finished;
+            await leaf.animate([
+              {transform:"rotateY(0deg)",filter:"brightness(1)"},
+              {transform:"rotateY("+(sign*90)+"deg)",filter:"brightness(.88)"}
+            ],{duration:300,easing:"ease-in",fill:"forwards"}).finished;
+            stationary.remove();
+            await leaf.animate([
+              {transform:"rotateY("+(sign*90)+"deg)",filter:"brightness(.88)"},
+              {transform:"rotateY("+(sign*180)+"deg)",filter:"brightness(1)"}
+            ],{duration:300,easing:"ease-out",fill:"forwards"}).finished;
           }
         } catch (error) {
           counter.textContent = (index + 1) + ' / ' + slides.length + ' · 이미지를 다시 불러와 주세요.';
@@ -150,6 +194,7 @@
           next.disabled = index === slides.length - 1;
         }
       }
+      dots.forEach((dot,n) => dot.addEventListener("click", () => show(n)));
       prev.addEventListener('click', () => show(index - 1));
       next.addEventListener('click', () => show(index + 1));
       reader.addEventListener('keydown', e => {
