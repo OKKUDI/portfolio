@@ -23,8 +23,8 @@ html body {
 
   padding: 35px max(30px, calc((100% - 1240px) / 2));
 
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 30px;
 
@@ -53,8 +53,18 @@ html body {
 }
 
 
-/* 왼쪽 작가 이름 */
+/* 왼쪽 직업명 */
+.site-role {
+  justify-self: start;
+  color: #795f6d;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+/* 가운데 작가 이름 */
 body .site-name {
+  justify-self: center;
   color: #795f6d;
 
   font-family: 'Gaegu', sans-serif;
@@ -69,6 +79,7 @@ body .site-name {
 
 /* 오른쪽 메뉴 */
 .header-menu {
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 40px;
@@ -114,12 +125,27 @@ body .copyright {
 }
 
 
+/* 좁은 화면에서는 메뉴를 다음 줄에 배치 */
+@media (max-width: 900px) {
+  .site-header {
+    row-gap: 16px;
+  }
+  .header-menu {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}
+
 /* 휴대폰 화면 */
 @media (max-width: 600px) {
 
   .site-header {
     padding: 22px 16px;
     gap: 12px;
+  }
+
+  .site-role {
+    font-size: 12px;
   }
 
   body .site-name {
