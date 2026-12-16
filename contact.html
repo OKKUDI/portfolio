@@ -80,12 +80,12 @@
   width: 100%;
   max-width: 100%;
   height: auto;
-  margin: 28px auto;
+  margin: 55px auto;
 }
 
     /* 문의 안내 문구 */
     .contact-description {
-      margin: 30px 0 40px;
+      margin: 55px 0 65px;
       font-size: 14px;
       line-height: 2;
       color: #8a7882;
@@ -195,8 +195,12 @@
 
       .contact-image {
   width: 100%;
-  margin: 24px auto;
+  margin: 40px auto;
 }
+
+      .contact-description {
+        margin: 40px 0 48px;
+      }
 
       .contact-form input,
       .contact-form textarea {
@@ -302,7 +306,7 @@
                 required></textarea>
 
       <button class="send-button" type="submit">
-        Send ♥
+        SEND ♥
       </button>
 
     </form>
@@ -331,7 +335,7 @@
     const data = new FormData(form);
 
     button.disabled = true;
-    button.textContent = 'Sending...';
+    button.textContent = 'SENDING...';
     status.textContent = '';
 
     try {
@@ -412,7 +416,7 @@
     } finally {
 
       button.disabled = false;
-      button.textContent = 'Send ♥';
+      button.textContent = 'SEND ♥';
 
     }
 
