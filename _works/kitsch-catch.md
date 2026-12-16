@@ -1,7 +1,7 @@
 ---
 title: "키치 캐치!"
 category: Illustration
-image_layout: pair-first
+image_layout: pair-last
 cover: "/assets/2024/kitsch-catch-thumb.jpg"
 images:
   - "/assets/2024/kitsch-catch.jpg"

@@ -192,6 +192,10 @@
     gap: 20px;
   }
 }
+    .work-images.pair-last { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; align-items: start; justify-items: center; }
+    .work-images.pair-last > :first-child { grid-column: 1 / -1; }
+    .work-images.pair-last > :not(:first-child) { width: 100%; max-width: 100%; height: auto; max-height: none; }
+    @media (max-width: 600px) { .work-images.pair-last { gap: 20px 12px; } }
   </style>
 </head>
 
@@ -226,7 +230,7 @@
 {% endif %}
     
 <!-- 작품 사진 및 영상 -->
-<div class="work-images{% if page.image_layout == 'pair-all' %} pair-all{% endif %}">
+<div class="work-images{% if page.image_layout == 'pair-all' %} pair-all{% elsif page.image_layout == 'pair-last' %} pair-last{% endif %}">
 
   {% assign image_offset = 0 %}
 
