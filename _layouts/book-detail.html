@@ -22,24 +22,25 @@
     .book-preview h2 { display: table; position: relative; margin: 0 auto 44px; font: 700 32px/1.3 'Gaegu', cursive; }
     .book-preview h2::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 4.5px; background: #EAD09A; opacity: .55; border-radius: 50% 25% 45% 20%; }
     .book-reader { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: 22px; }
-    .book-stage { min-width: 0; position: relative; perspective: 1400px; isolation: isolate; }
-    .book-flip-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; perspective: 1400px; }
+    .book-stage { min-width: 0; width: min(100%, 150vh); justify-self: center; position: relative; isolation: isolate; }
+    .book-flip-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; perspective: 1800px; }
     .book-half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
     .book-half.left { left: 0; }
     .book-half.right { right: 0; }
     .book-half img { position: absolute; top: 0; width: 200%; max-width: none; height: 100%; object-fit: fill; }
     .book-half.left img { left: 0; }
     .book-half.right img { right: 0; }
-    .book-leaf { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .book-leaf { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; }
     .book-leaf.forward { left: 50%; transform-origin: left center; }
     .book-leaf.backward { left: 0; transform-origin: right center; }
-    .book-face { position: absolute; inset: 0; backface-visibility: hidden; }
+    .book-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .book-face.back { transform: rotateY(180deg); }
     .book-face .book-half { width: 100%; }
     .book-face::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#795f6d22,transparent 22%,transparent 78%,#795f6d18); pointer-events: none; }
     .book-reader[aria-busy="true"] .book-arrow { opacity: .4; }
     .book-slide { margin: 0; }
     .book-slide[hidden] { display: none; }
-    .book-slide img { display: block; width: 100%; height: auto; max-height: 75vh; object-fit: contain; margin: auto; }
+    .book-slide img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; margin: auto; }
     .book-arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #795f6d; }
     .book-arrow svg { width: 26px; height: 26px; }
     .book-arrow:hover:not(:disabled) { color: #D63876; }
@@ -143,9 +144,8 @@
         prev.disabled = next.disabled = true;
         let flip;
         try {
-          await ready(i);
+          await Promise.all([ready(index), ready(i)]);
           const forward = i > index;
-          let leaf, stationary, back;
           if (!reduced.matches && stage.animate) {
             flip = document.createElement("div");
             flip.className = "book-flip-layer";
@@ -157,42 +157,33 @@
               copy.alt = ""; copy.loading = "eager";
               el.append(copy); return el;
             }
-            stationary = half(images[index], forward ? "left" : "right");
-            leaf = document.createElement("div");
+            const fixedSide = forward ? "left" : "right";
+            const turningSide = forward ? "right" : "left";
+            const stationary = half(images[index], fixedSide);
+            const revealed = half(images[i], turningSide);
+            const leaf = document.createElement("div");
             leaf.className = "book-leaf " + (forward ? "forward" : "backward");
             const front = document.createElement("div");
             front.className = "book-face";
-            front.append(half(images[index], forward ? "right" : "left"));
-            back = document.createElement("div");
-            back.className = "book-face";
-            back.append(half(images[i], forward ? "left" : "right"));
-            leaf.append(front); flip.append(stationary,leaf); stage.append(flip);
+            front.append(half(images[index], turningSide));
+            const back = document.createElement("div");
+            back.className = "book-face back";
+            back.append(half(images[i], fixedSide));
+            leaf.append(front, back);
+            flip.append(stationary, revealed, leaf);
+            stage.append(flip);
+            await Promise.all(Array.from(flip.querySelectorAll("img"), img => img.decode ? img.decode() : Promise.resolve()));
+            const sign = forward ? -1 : 1;
+            await leaf.animate([
+              {transform:"rotateY(0deg)"},
+              {transform:"rotateY("+(sign*180)+"deg)"}
+            ],{duration:650,easing:"cubic-bezier(.42,0,.25,1)",fill:"forwards"}).finished;
           }
           index = i;
           slides.forEach((slide,n) => { slide.hidden = n !== index; });
           counter.textContent = '내지 ' + (index + 1) + ' / ' + slides.length;
           dots.forEach((dot,n) => { if(n===index) dot.setAttribute("aria-current","true"); else dot.removeAttribute("aria-current"); });
           preload();
-          if (leaf) {
-            const sign = forward ? -1 : 1;
-            const first = leaf.animate([
-              {transform:"rotateY(0deg)"},
-              {transform:"rotateY("+(sign*89.9)+"deg)"}
-            ],{duration:300,easing:"ease-in",fill:"forwards"});
-            await first.finished;
-            // Swap the actual artwork at the edge-on point; never render a mirrored face.
-            leaf.style.visibility = "hidden";
-            first.cancel();
-            leaf.replaceChildren(back);
-            leaf.className = "book-leaf " + (forward ? "backward" : "forward");
-            stationary.remove();
-            const second = leaf.animate([
-              {transform:"rotateY("+(-sign*89.9)+"deg)"},
-              {transform:"rotateY(0deg)"}
-            ],{duration:300,easing:"ease-out",fill:"forwards"});
-            leaf.style.visibility = "visible";
-            await second.finished;
-          }
         } catch (error) {
           counter.textContent = (index + 1) + ' / ' + slides.length + ' · 이미지를 다시 불러와 주세요.';
         } finally {
