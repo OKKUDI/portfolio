@@ -1,9 +1,12 @@
 ---
 title: "나도 민들레"
 category: Book
+layout: book-detail
+credit: "글 · 그림 지민"
+year: 2026
+pages: 52
+dimensions: "200 × 200 mm"
 description: |
-  2026
-
   분홍 민들레, 나도민들레로 불리는 꽃 '크레피스'와
   우리가 흔히 알고 있는 노란 꽃 '민들레'.
   두 꽃은 서로를 의지하며 뿌리를 내리고, 자라나는 시간 속 성장통을 겪습니다.
