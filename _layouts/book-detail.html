@@ -9,7 +9,7 @@
     * { box-sizing: border-box; }
     html { scrollbar-gutter: stable; }
     body { margin: 0; background: #FFFDFA; color: #795f6d; font-family: 'Quicksand', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
-    .book-hero { margin-top: 70px; background: #F8EFF1; padding: 76px 32px; }
+    .book-hero { margin-top: 90px; background: #F8EFF1; padding: 76px 32px; }
     .book-hero-inner { max-width: 1060px; margin: auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 80px; }
     .book-cover { display: block; width: 100%; max-width: 480px; height: auto; margin: auto; box-shadow: 0 5px 18px #795f6d22; }
     .book-info { text-align: center; }
@@ -56,7 +56,7 @@
 
     .book-return { display: table; margin: 0 auto 80px; padding-bottom: 6px; color: #795f6d; text-decoration: none; border-bottom: 1px solid #d9cbd2; font-size: 17px; }
     @media(max-width: 700px) {
-      .book-hero { margin-top: 40px; padding: 42px 24px; }
+      .book-hero { padding: 42px 24px; }
       .book-hero-inner { grid-template-columns: 1fr; gap: 32px; }
       .book-cover { max-width: 340px; }
       .book-title { margin-bottom: 20px; }
@@ -68,6 +68,7 @@
       .book-arrow svg { width: 20px; }
       .book-return { margin-bottom: 50px; }
     }
+    @media(max-width: 600px) { .book-hero { margin-top: 60px; } }
   </style>
 </head>
 <body>
