@@ -14,13 +14,13 @@ description: |
 
 cover: "/assets/나도 민들레/표지만.jpg"
 images:
-  - "/assets/나도 민들레/02.webp"
-  - "/assets/나도 민들레/06.webp"
-  - "/assets/나도 민들레/07.webp"
-  - "/assets/나도 민들레/10.webp"
-  - "/assets/나도 민들레/11.webp"
-  - "/assets/나도 민들레/13.webp"
-  - "/assets/나도 민들레/15.webp"
-  - "/assets/나도 민들레/18.webp"
+  - "/assets/나도 민들레/나도민들레 내지_6.jpg"
+  - "/assets/나도 민들레/나도민들레 내지_10.jpg"
+  - "/assets/나도 민들레/나도민들레 내지_11.jpg"
+  - "/assets/나도 민들레/나도민들레 내지_14.jpg"
+  - "/assets/나도 민들레/나도민들레 내지_15.jpg"
+  - "/assets/나도 민들레/나도민들레 내지_17.jpg"
+  - "/assets/나도 민들레/나도민들레 내지_19.jpg"
+  - "/assets/나도 민들레/나도민들레 내지_22.jpg"
 work_date: "2026-11-10"
 ---
