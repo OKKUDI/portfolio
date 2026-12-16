@@ -109,12 +109,13 @@ permalink: /work/
 
     /* 메이슨리 갤러리 */
 .gallery {
-  --columns: 4;
-  --gap: 20px;
+  --columns: 2;
+  --gap: 44px;
+  --row-gap: 56px;
   position: relative;
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  gap: var(--gap);
+  gap: var(--row-gap) var(--gap);
 }
 
 .gallery.masonry-ready {
@@ -165,7 +166,8 @@ permalink: /work/
     /* 태블릿 화면 */
     @media (max-width: 1000px) {
       .gallery {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        --gap: 30px;
+        --row-gap: 40px;
       }
     }
 
@@ -203,8 +205,8 @@ permalink: /work/
       .gallery {
   --columns: 2;
   --gap: 14px;
+  --row-gap: 20px;
 }
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -304,6 +306,8 @@ permalink: /work/
       style.getPropertyValue('--gap')
     );
 
+    const rowGap = parseFloat(style.getPropertyValue('--row-gap'));
+
     const width =
       (gallery.clientWidth - gap * (columns - 1)) / columns;
 
@@ -324,11 +328,11 @@ permalink: /work/
       item.style.left = column * (width + gap) + 'px';
       item.style.top = heights[column] + 'px';
 
-      heights[column] += item.offsetHeight + gap;
+      heights[column] += item.offsetHeight + rowGap;
     });
 
     gallery.style.height =
-      Math.max(0, Math.max(...heights) - gap) + 'px';
+      Math.max(0, Math.max(...heights) - rowGap) + 'px';
   }
 
   gallery.querySelectorAll('img, video').forEach(media => {
