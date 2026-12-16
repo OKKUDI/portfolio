@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} — OKKUDI</title>
+  <link rel="stylesheet" href="{{ '/assets/header.css' | relative_url }}">
+  <style>
+    * { box-sizing: border-box; }
+    html { scrollbar-gutter: stable; }
+    body { margin: 0; background: #FFFDFA; color: #795f6d; font-family: 'Quicksand', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+    .book-hero { background: #F8EFF1; padding: 76px 32px; }
+    .book-hero-inner { max-width: 1060px; margin: auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 80px; }
+    .book-cover { display: block; width: 100%; max-width: 480px; height: auto; margin: auto; box-shadow: 0 5px 18px #795f6d22; }
+    .book-info { text-align: center; }
+    .book-title { font-family: 'Gaegu', cursive; font-weight: 700; font-size: clamp(34px,4vw,48px); line-height: 1.3; margin: 0 0 26px; }
+    .book-credit { font-size: 16px; margin: 0 0 30px; }
+    .book-specs { font-size: 16px; line-height: 1.9; }
+    .book-specs p { margin: 0; }
+    .book-story { max-width: 760px; padding: 85px 24px 70px; margin: auto; text-align: center; font-size: 16px; line-height: 2.1; white-space: pre-line; overflow-wrap: anywhere; }
+    .book-preview { max-width: 1180px; margin: auto; padding: 0 24px 60px; text-align: center; }
+    .book-preview h2 { display: table; position: relative; margin: 0 auto 44px; font: 700 32px/1.3 'Gaegu', cursive; }
+    .book-preview h2::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 4.5px; background: #EAD09A; opacity: .55; border-radius: 50% 25% 45% 20%; }
+    .book-reader { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: 22px; }
+    .book-stage { min-width: 0; }
+    .book-slide { margin: 0; }
+    .book-slide[hidden] { display: none; }
+    .book-slide img { display: block; width: 100%; height: auto; max-height: 75vh; object-fit: contain; margin: auto; }
+    .book-arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #795f6d; }
+    .book-arrow svg { width: 26px; height: 26px; }
+    .book-arrow:hover:not(:disabled) { color: #D63876; }
+    .book-arrow:disabled { opacity: .25; }
+    .book-arrow:focus-visible, .book-return:focus-visible { outline: 2px solid #947d88; outline-offset: 4px; }
+    .book-counter { font-size: 14px; margin: 24px 0 0; }
+    .book-return { display: table; margin: 0 auto 80px; padding-bottom: 6px; color: #795f6d; text-decoration: none; border-bottom: 1px solid #d9cbd2; font-size: 17px; }
+    @media(max-width: 700px) {
+      .book-hero { padding: 42px 24px; }
+      .book-hero-inner { grid-template-columns: 1fr; gap: 32px; }
+      .book-cover { max-width: 340px; }
+      .book-title { margin-bottom: 16px; }
+      .book-credit { margin-bottom: 18px; }
+      .book-story { padding: 55px 22px; font-size: 15px; }
+      .book-preview { padding: 0 10px 45px; }
+      .book-reader { grid-template-columns: 30px minmax(0,1fr) 30px; gap: 4px; }
+      .book-arrow { width: 30px; }
+      .book-arrow svg { width: 20px; }
+      .book-return { margin-bottom: 50px; }
+    }
+  </style>
+</head>
+<body>
+  {% include site-header.html %}
+  <main>
+    <section class="book-hero">
+      <div class="book-hero-inner">
+        <img class="book-cover" src="{{ page.cover | relative_url }}" alt="{{ page.title | escape }} 표지">
+        <div class="book-info">
+          <h1 class="book-title">{{ page.title | escape }}</h1>
+          {% if page.credit %}<p class="book-credit">{{ page.credit | escape }}</p>{% endif %}
+          <div class="book-specs">
+            {% if page.year %}<p>{{ page.year }}</p>{% endif %}
+            {% if page.pages %}<p>{{ page.pages }}p</p>{% endif %}
+            {% if page.dimensions %}<p>{{ page.dimensions | escape }}</p>{% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+    {% if page.description %}<section class="book-story" aria-label="줄거리">{{ page.description | strip | escape }}</section>{% endif %}
+    {% if page.images and page.images.size > 0 %}
+    <section class="book-preview" aria-label="그림책 미리보기">
+      <h2>Preview</h2>
+      <div class="book-reader" id="book-reader">
+        <button type="button" class="book-arrow" id="book-prev" aria-label="이전 내지" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div class="book-stage">
+          {% for image in page.images %}
+          <figure class="book-slide"{% unless forloop.first %} hidden{% endunless %}>
+            <img src="{{ image | relative_url }}" alt="{{ page.title | escape }} 내지 {{ forloop.index }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+          </figure>
+          {% endfor %}
+        </div>
+        <button type="button" class="book-arrow" id="book-next" aria-label="다음 내지"{% if page.images.size == 1 %} disabled{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <p class="book-counter" id="book-counter" aria-live="polite">1 / {{ page.images.size }}</p>
+    </section>
+    {% endif %}
+    <a class="book-return" href="{{ '/work/' | relative_url }}">Return to work</a>
+  </main>
+  <script>
+    (() => {
+      const reader = document.getElementById('book-reader');
+      if (!reader) return;
+      const slides = Array.from(reader.querySelectorAll('.book-slide'));
+      const prev = document.getElementById('book-prev');
+      const next = document.getElementById('book-next');
+      const counter = document.getElementById('book-counter');
+      let index = 0;
+      function show(i) {
+        index = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((slide,n) => { slide.hidden = n !== index; });
+        prev.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+        counter.textContent = (index + 1) + ' / ' + slides.length;
+      }
+      prev.addEventListener('click', () => show(index - 1));
+      next.addEventListener('click', () => show(index + 1));
+      reader.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault(); show(index + (e.key === 'ArrowLeft' ? -1 : 1));
+        }
+      });
+    })();
+  </script>
+  <script src="{{ '/assets/cursor-sparkles.js' | relative_url }}?v=4" defer></script>
+</body>
+</html>
