@@ -306,12 +306,12 @@ body:has(> .site-footer) > main {
 /* OKKUDI 꽃 모양 마우스 커서 */
 @media (hover: hover) and (pointer: fine) {
   :root {
-    --cursor-bud: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'32'%20height%3D'32'%20viewBox%3D'0%200%20110%20110'%3E%3Cg%20transform%3D'translate(55%2055)%20scale(.88)%20translate(-50%20-50)'%3E%3Cpath%20d%3D'M24%2034%20Q50%203%2076%2034%20C83%2058%2073%2076%2050%2077%20C27%2076%2017%2058%2024%2034Z'%20fill%3D'white'%20stroke%3D'%23D63876'%20stroke-width%3D'3.64'%2F%3E%3Cpath%20d%3D'M24%2034%20Q50%2035%2050%2077%20C27%2076%2017%2058%2024%2034Z%20M76%2034%20Q50%2035%2050%2077%20C73%2076%2083%2058%2076%2034Z'%20fill%3D'%23D63876'%2F%3E%3Cpath%20d%3D'M50%2077V85'%20stroke%3D'%23D63876'%20stroke-width%3D'4.55'%20stroke-linecap%3D'round'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --cursor-bud: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'32'%20height%3D'32'%20viewBox%3D'0%200%20100%20100'%3E%3Cg%20transform%3D'translate(50%2045)%20rotate(-40)'%3E%3Cpath%20d%3D'M0%20-34%20C-17%20-23%20-31%20-3%20-30%2015%20C-29%2033%20-9%2036%200%2025%20C7%2034%2025%2032%2025%2015%20C25%200%208%20-17%200%20-34Z'%20fill%3D'%23fffdf9'%20stroke%3D'%23D63876'%20stroke-width%3D'4.5'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
     --cursor-flower: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'32'%20height%3D'32'%20viewBox%3D'0%200%20110%20110'%3E%3Cg%20transform%3D'translate(55%2055)%20scale(3.41)%20translate(-12%20-12)'%3E%3Cpath%20d%3D'M7.75%206.15%20A4.3%204.3%200%201%201%2016.25%206.15%20A4.3%204.3%200%201%201%2018.88%2014.23%20A4.3%204.3%200%201%201%2012%2019.23%20A4.3%204.3%200%201%201%205.12%2014.23%20A4.3%204.3%200%201%201%207.75%206.15%20Z'%20fill%3D'white'%20stroke%3D'%23D63876'%20stroke-width%3D'1.04'%20stroke-linejoin%3D'round'%2F%3E%3Ccircle%20cx%3D'12'%20cy%3D'12.5'%20r%3D'3.1'%20fill%3D'%23D63876'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
   }
 
   html, body {
-    cursor: var(--cursor-bud) 16 16, auto;
+    cursor: var(--cursor-bud) 9 6, auto;
   }
 
   a, a *, button, button *, label,
