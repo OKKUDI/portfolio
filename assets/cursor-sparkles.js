@@ -17,11 +17,11 @@
       shape.setAttribute('d','M1 6H11 M6 1V11');
       shape.setAttribute('stroke-linecap','round');
       shape.setAttribute('fill','none');
-      shape.setAttribute('stroke',yellow?'#F4BF42':'#EF5795');
+      shape.setAttribute('stroke',yellow?'#FFD000':'#EF5795');
       shape.setAttribute('stroke-width','2.2');
     } else {
       shape.setAttribute('cx','6');shape.setAttribute('cy','6');shape.setAttribute('r','4.5');
-      shape.setAttribute('fill',yellow?'#F4BF42':'#EF5795');
+      shape.setAttribute('fill',yellow?'#FFD000':'#EF5795');
     }
     svg.append(shape);document.body.append(svg);active++;
     const drift=random(5,12), side=random(-6,6);
