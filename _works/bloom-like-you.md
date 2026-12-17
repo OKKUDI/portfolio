@@ -8,7 +8,7 @@ pages: 52
 dimensions: "200 × 200 mm"
 award_event: "서울과학기술대학교 졸업전시 ‘Captcha!’"
 award: "일러스트레이션 트랙 우수졸업작품상 수상"
-story_art: "/assets/bloom-story-flowers.webp"
+story_art: "/assets/2026/bloom-story-flowers.webp"
 description: |
   분홍 민들레, 나도민들레로 불리는 꽃 '크레피스'와
   우리가 흔히 알고 있는 노란 꽃 '민들레'.
