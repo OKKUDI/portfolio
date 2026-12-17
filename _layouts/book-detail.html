@@ -19,7 +19,6 @@
     .book-specs p { margin: 0; }
     .book-award { margin: 28px 0 0; font-size: 14px; line-height: 1.8; }
     .book-award p { margin: 0; }
-    .book-award strong { font-weight: 600; }
     .book-story { max-width: 760px; padding: 120px 24px 110px; margin: auto; text-align: center; font-size: 16px; line-height: 2.1; white-space: pre-line; overflow-wrap: anywhere; }
     .book-preview { max-width: 1180px; margin: auto; padding: 0 24px 60px; text-align: center; }
     .book-preview h2 { display: table; position: relative; margin: 0 auto 44px; font: 700 32px/1.3 'Gaegu', cursive; }
@@ -92,7 +91,7 @@
           {% if page.award %}
           <div class="book-award">
             {% if page.award_event %}<p>{{ page.award_event | escape }}</p>{% endif %}
-            <p><strong>{{ page.award | escape }}</strong></p>
+            <p>{{ page.award | escape }}</p>
           </div>
           {% endif %}
         </div>
